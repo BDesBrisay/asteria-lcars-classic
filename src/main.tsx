@@ -92,7 +92,9 @@ function App() {
           { tone: "cyan", weight: .55 },
         ]} />
         <div className="classic-heading" data-tone={page.tone}>
-          <div className="classic-kicker"><span>{page.label}</span><i />{page.station}</div>
+          {view === "kit"
+            ? <a className="kit-docs" href="./storybook/">Storybook &amp; docs</a>
+            : <div className="classic-kicker"><span>{page.label}</span><i />{page.station}</div>}
           <h1 id="station-title" ref={heading} tabIndex={-1}>{page.title}</h1>
         </div>
         {view === "systems" && <MainSystems deck={deck} setDeck={setDeck} onStation={select} alert={alert} boosted={watch.auxiliary} events={watch.events} onDrill={() => command("drill")} />}

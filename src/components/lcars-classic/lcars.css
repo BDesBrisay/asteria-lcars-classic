@@ -128,7 +128,7 @@
 .lcars-classic-elbow::before { content: ""; display: block; height: 100%; background: var(--lc-amber); border-radius: 58px 0 0 0; }
 .lcars-classic-elbow::after { content: ""; position: absolute; top: 19px; left: 51px; right: 0; bottom: 0; border-radius: 26px 0 0 0; background: var(--lc-bg); }
 .lcars-classic-rail-label { display: none; }
-.lcars-classic-rail-nav { display: grid; gap: 5px; }
+.lcars-classic-rail-nav { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; }
 .lcars-classic-rail-button {
   display: grid; grid-template-columns: 17px minmax(0, 1fr) 7px; align-items: end; gap: 6px; width: 100%;
   min-height: 54px; padding: 7px 8px 8px; border: 0; border-left: 6px solid var(--lc-accent); border-radius: 0 2px 2px 0;
@@ -181,11 +181,11 @@
   --lc-text: #ffcc99;
   --lc-muted: #d3adbd;
   --lc-dim: #c196a7;
-  --lc-amber: #ffbb77;
-  --lc-violet: #c19bc6;
-  --lc-cyan: #a8a7ea;
-  --lc-coral: #d98c80;
-  --lc-green: #e6d694;
+  --lc-amber: #ffb878;
+  --lc-violet: #c69bc2;
+  --lc-cyan: #b2a4e4;
+  --lc-coral: #df927c;
+  --lc-green: #f0cd8e;
   background: #000;
 }
 .lcars-classic-register {
@@ -272,12 +272,12 @@
 .lcars-classic-bank .lcars-classic-system-tile span { overflow-wrap: anywhere; text-wrap: balance; }
 [data-appearance="bridge"] .lcars-classic-bank .lcars-classic-system-tile {
   display: grid; align-content: space-between; justify-items: start; gap: 5px;
-  padding: 8px 12px 9px; border: 0; border-top: 4px solid var(--lc-accent);
-  background: color-mix(in srgb,var(--lc-accent) 19%,#060509); color: var(--lc-accent); text-align: left;
+  padding: 8px 12px 9px; border: 0; border-top: 4px solid transparent;
+  background: color-mix(in srgb,var(--lc-accent) 82%,#201417); color: #100b0d; text-align: left;
 }
 [data-appearance="bridge"] .lcars-classic-bank .lcars-classic-system-tile:first-child { border-radius: 0 0 0 13px; }
 [data-appearance="bridge"] .lcars-classic-bank .lcars-classic-system-tile:last-child { border-radius: 0 0 13px 0; }
-[data-appearance="bridge"] .lcars-classic-bank .lcars-classic-system-tile[aria-pressed="true"] { background: var(--lc-accent); color: #110c10; }
+[data-appearance="bridge"] .lcars-classic-bank .lcars-classic-system-tile[aria-pressed="true"] { background: #ffe2b3; color: #110c10; border-top-color: var(--lc-accent); }
 [data-appearance="bridge"] .lcars-classic-bank .lcars-classic-system-tile[aria-pressed="true"]::before {
   inset: 5px 8px auto auto; border-radius: 0; width: 11px; height: 4px; background: currentColor;
 }
@@ -413,3 +413,29 @@
 @media (forced-colors: active) {
   .lcars-classic-field select:not([multiple]):not([size]) { appearance: auto; }
 }
+
+/* Reserve room for the inner return so the stem ends at the menu key edge. */
+[data-appearance="bridge"] .lcars-classic-rail {
+  --lc-rail-return: 18px;
+  padding-inline-end: var(--lc-rail-return);
+}
+[data-appearance="bridge"] .lcars-classic-elbow {
+  height: 58px;
+  margin-inline-end: calc(-1 * var(--lc-rail-return));
+  margin-block-end: 5px;
+}
+[data-appearance="bridge"] .lcars-classic-elbow::after {
+  left: calc(100% - var(--lc-rail-return));
+  border-top-left-radius: var(--lc-rail-return);
+}
+[data-appearance="bridge"] .lcars-classic-rail-button {
+  border: 0; border-radius: 0; color: #110c10;
+  display: flex; justify-content: flex-end; align-items: flex-end;
+}
+[data-appearance="bridge"] .lcars-classic-rail-button[aria-current="page"] { box-shadow: inset -5px 0 #fff0cf; }
+[data-appearance="bridge"] .lcars-classic-rail-button i { display: none; }
+[data-appearance="bridge"] .lcars-classic-log th { color: var(--lc-violet); border-bottom: 2px solid var(--lc-violet); }
+[data-appearance="bridge"] .lcars-classic-dialog { border-inline-start: 7px solid var(--lc-violet); }
+
+.lcars-classic-rail-button { min-width: 0; }
+.lcars-classic-rail-button span { min-width: 0; overflow-wrap: anywhere; }

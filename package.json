@@ -5,10 +5,12 @@
   "scripts": {
     "dev": "npm run build && node scripts/pack-showcase.mjs && vite",
     "build": "tsc -p tsconfig.lib.json && node scripts/package-assets.mjs && node scripts/build-registry.mjs",
-    "build:showcase": "npm run build && tsc --noEmit && node scripts/pack-showcase.mjs && vite build",
+    "build:showcase": "npm run build && tsc --noEmit && node scripts/pack-showcase.mjs && vite build && npm run build:storybook",
     "typecheck": "tsc --noEmit",
     "prepack": "npm run build",
-    "test": "npm run build:showcase && npm --prefix qa test"
+    "test": "npm run build:showcase && npm --prefix qa test",
+    "storybook": "storybook dev -p 6006",
+    "build:storybook": "storybook build --disable-telemetry --output-dir dist/storybook"
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.2.8",
@@ -19,13 +21,16 @@
     "lucide-react": "^0.577.0"
   },
   "devDependencies": {
+    "@storybook/addon-docs": "10.6.9",
+    "@storybook/react-vite": "10.6.9",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.4",
-    "typescript": "^5.7.3",
-    "vite": "^6.4.3",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "storybook": "10.6.9",
+    "typescript": "^5.7.3",
+    "vite": "^6.4.3"
   },
   "description": "LCARS-inspired React components, console layouts and canvas instruments for starship interfaces.",
   "license": "MIT",

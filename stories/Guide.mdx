@@ -1,0 +1,60 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guide/Start here" />
+
+# Asteria LCARS Classic
+
+Build a bridge console with a black display field, warm backlit keys and a continuous station rail. Each component page includes a live specimen, its props and example source. The appearance control in the canvas toolbar switches between Bridge and Classic.
+
+## Install
+
+```sh
+npm install asteria-lcars-classic@0.7.0
+```
+
+Import the stylesheet once at the application entry. Wrap components in a surface so the palette, self-hosted fonts and focus treatments reach every control.
+
+```tsx
+import "asteria-lcars-classic/styles.css";
+import { LcarsSurface, Meter, Panel, StatusBadge } from "asteria-lcars-classic";
+
+export function Shields() {
+  return <LcarsSurface appearance="bridge">
+    <Panel title="Deflector control" actions={<StatusBadge>Online</StatusBadge>}>
+      <Meter label="Shield capacity" value={78} tone="cyan" />
+    </Panel>
+  </LcarsSurface>;
+}
+```
+
+## Install editable source
+
+In an initialized shadcn project, add the complete library from its public registry. The CLI uses the components alias configured in your project.
+
+```sh
+npx shadcn@latest add https://bdesbrisay.github.io/asteria-lcars-classic/r/lcars-classic.json
+```
+
+Use the **bridge-theme** registry item to extend the palette to stock shadcn controls. The **asteria** base includes the theme, components and both working blocks.
+
+## Compose a console
+
+Use **RegisterHeader**, **StationRail** and **LcarsStrip** for the perimeter. Group commands in a **ControlBank**, label each **SystemTile**, and keep read-only readings in a **ReadoutGrid**. The **Blocks** section shows a complete setpoint control and a profile form.
+
+## Tune the palette
+
+Bridge uses amber for commands, mauve for structure, periwinkle for instruments, coral for attention and wheat for normal status. The public tone names remain amber, violet, cyan, coral and green. Give each state a visible name so color is supplementary.
+
+```css
+[data-lcars-classic][data-appearance="bridge"] {
+  --lc-amber: #ffb878;
+  --lc-violet: #c69bc2;
+  --lc-cyan: #b2a4e4;
+  --lc-coral: #df927c;
+  --lc-green: #f0cd8e;
+}
+```
+
+Set overrides on the surface selector to include dialogs rendered in portals. Supply a meaningful title and description for each dialog. Keyboard users can operate the station keys, tabs, range and map points. Escape closes a dialog and restores focus.
+
+[Open the bridge showcase](../?station=kit) · [Read the registry and painter reference](https://github.com/BDesBrisay/asteria-lcars-classic#copy-source-with-shadcn)

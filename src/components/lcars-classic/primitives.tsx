@@ -5,7 +5,7 @@ export type Tone = "amber" | "violet" | "cyan" | "green" | "coral";
 type WithTone = { tone?: Tone };
 const cx = (...values: Array<string | undefined>) => values.filter(Boolean).join(" ");
 
-export function LcarsSurface({ className, appearance, ...props }: ComponentProps<"div"> & { appearance?: "classic" | "bridge" }) {
+export function LcarsSurface({ className, appearance = "bridge", ...props }: ComponentProps<"div"> & { appearance?: "classic" | "bridge" }) {
   return <div {...props} data-lcars-classic data-appearance={appearance} className={cx("lcars-classic-surface", className)} />;
 }
 

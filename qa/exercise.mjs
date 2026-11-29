@@ -112,6 +112,9 @@ export async function exercise(browser, build, output, version) {
   await page.context().grantPermissions(["clipboard-read", "clipboard-write"], { origin: "https://asteria.test" });
   await page.getByRole("button", { name: "Copy command" }).click();
   assert.match(await page.evaluate(() => navigator.clipboard.readText()), /shadcn@latest add .*lcars-classic\.json$/);
+  await page.getByRole("tab", { name: "npm", exact: true }).click();
+  await page.getByRole("button", { name: "Copy command" }).click();
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), `npm install asteria-lcars-classic@${version}`);
   await page.getByRole("tab", { name: "npm tarball" }).click();
   await page.getByRole("button", { name: "Copy command" }).click();
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), `npm install ./asteria-lcars-classic-${version}.tgz`);

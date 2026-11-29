@@ -2,19 +2,25 @@
 
 Build a starship console with React. Compose curved station rails, segmented power meters, instrument panels and interactive schematics. This independent Star Trek fan project includes original USS Asteria displays.
 
-[Open the live component kit](https://bdesbrisay.github.io/asteria-lcars-classic/?station=kit) · [Explore the bridge](https://bdesbrisay.github.io/asteria-lcars-classic/) · [Release 0.7.0](https://github.com/BDesBrisay/asteria-lcars-classic/releases/tag/v0.7.0)
+[Open the live component kit](https://bdesbrisay.github.io/asteria-lcars-classic/?station=kit) · [Explore the bridge](https://bdesbrisay.github.io/asteria-lcars-classic/) · [Storybook and API docs](https://bdesbrisay.github.io/asteria-lcars-classic/storybook/)
 
 ![Output panel, telemetry and editable source in the component kit](docs/component-kit.png)
 
 ## Install
 
-For editable React source, use the [shadcn registry](#copy-source-with-shadcn). For compiled components and TypeScript declarations, install the versioned npm tarball directly from the release. It supports React and React DOM 18.2+ or 19.
+For editable React source, use the [shadcn registry](#copy-source-with-shadcn). For compiled components and TypeScript declarations, install the package by name. It supports React and React DOM 18.2+ or 19.
 
 ```sh
-npm install https://github.com/BDesBrisay/asteria-lcars-classic/releases/download/v0.7.0/asteria-lcars-classic-0.7.0.tgz
+npm install asteria-lcars-classic@0.7.0
 ```
 
+The [versioned release archive](https://github.com/BDesBrisay/asteria-lcars-classic/releases/tag/npm-v0.7.0) also contains the installable tarball.
+
 Import the stylesheet once in your application entry or root layout. It brings in the color tokens, component styles and self-hosted fonts through Fontsource. The components work with plain CSS and do not require Tailwind or a shadcn setup.
+
+## Explore the components
+
+[Open Storybook](https://bdesbrisay.github.io/asteria-lcars-classic/storybook/) to try the component library with live controls, examples and API docs. Start with the Guide or choose a component by name. Run `npm run storybook` to edit stories locally. The static documentation builds alongside the showcase.
 
 ## Use the bridge layout
 

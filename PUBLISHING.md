@@ -1,6 +1,6 @@
 # Release Asteria
 
-Update the version in package.json and package-lock.json and the tarball URLs in the README. Run the checks with the development versions pinned in both lockfiles.
+Update the version in package.json and package-lock.json and the install examples in the README and Storybook guide. Run the checks with the development versions pinned in both lockfiles.
 
 ```sh
 npm ci
