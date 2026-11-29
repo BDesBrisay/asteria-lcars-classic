@@ -8,13 +8,13 @@ Build React sites with LCARS-themed buttons, form fields, cards, tabs, overlays 
 
 ## Install
 
-For editable React source, use the [shadcn registry](#copy-source-with-shadcn). For compiled components and TypeScript declarations, install the package by name. It supports React and React DOM 18.2+ or 19.
+For editable React source, use the [shadcn registry](#copy-source-with-shadcn). For compiled components and TypeScript declarations, install the versioned package archive. It supports React and React DOM 18.2+ or 19.
 
 ```sh
-npm install asteria-lcars-classic@0.8.0
+npm install https://github.com/BDesBrisay/asteria-lcars-classic/releases/download/npm-v0.8.1/asteria-lcars-classic-0.8.1.tgz
 ```
 
-The [versioned release archive](https://github.com/BDesBrisay/asteria-lcars-classic/releases/tag/npm-v0.8.0) also contains the installable tarball.
+The [versioned release archive](https://github.com/BDesBrisay/asteria-lcars-classic/releases/tag/npm-v0.8.1) also contains the installable tarball.
 
 Import the stylesheet once in your application entry or root layout. It brings in the color tokens, component styles and self-hosted fonts through Fontsource. The components work with plain CSS and do not require Tailwind or a shadcn setup.
 
@@ -38,6 +38,12 @@ export function SiteSearch() {
   </Card>;
 }
 ```
+
+## Card headers and field variants
+
+A `CardTitle` inside a `CardHeader` sits on the colored upper rail of the default `Card`. Its lettering and elbow draw on the [TNG Main Engineering panel](https://images.propstore.com/909829.jpg). Choose `<Card variant="outline">` for a quieter frame.
+
+`Input`, `Textarea`, `Select`, and their `Lcars` counterparts accept the same `variant` prop. The default `rail` has a dark face, angled leading edge and rounded cap. Use `variant="filled"` for dark lettering on a colored face, or `variant="outline"` for a thin border around a dark editing area. [Compare all three live](https://bdesbrisay.github.io/asteria-lcars-classic/storybook/?path=/story/library-examples-field-variants--default).
 
 | Family | Components |
 | --- | --- |

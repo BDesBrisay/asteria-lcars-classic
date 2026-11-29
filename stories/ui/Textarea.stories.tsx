@@ -12,7 +12,8 @@ const meta = {
       },
     },
   },
-  args: { placeholder: "Describe the project", rows: 3 },
+  argTypes: { variant: { control: "select", options: ["rail", "filled", "outline"] } },
+  args: { variant: "rail", placeholder: "Describe the project", rows: 3 },
 } satisfies Meta<typeof Textarea>;
 export default meta;
 
@@ -43,9 +44,11 @@ export function Example() {
 };
 export const Filled: StoryObj<typeof meta> = {
   render: Default.render,
-  args: { defaultValue: "A shared observation notebook." },
+  args: { variant: "filled", defaultValue: "A shared observation notebook." },
 };
 export const ReadOnly: StoryObj<typeof meta> = {
   render: Default.render,
   args: { readOnly: true, defaultValue: "Archived entry" },
 };
+
+export const Outline: StoryObj<typeof meta> = { render: Default.render, args: { variant: "outline" } };

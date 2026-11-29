@@ -1,6 +1,6 @@
 {
   "name": "asteria-lcars-classic",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "type": "module",
   "scripts": {
     "dev": "npm run build && node scripts/pack-showcase.mjs && vite",

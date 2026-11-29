@@ -4,6 +4,11 @@ import WorkspaceSettings from "../../src/examples/WorkspaceSettings";
 const meta = {
   title: "Library/Examples/Workspace settings",
   component: WorkspaceSettings,
+  args: { cardVariant: "rail", fieldVariant: "mixed" },
+  argTypes: {
+    cardVariant: { control: "select", options: ["rail", "outline"] },
+    fieldVariant: { control: "select", options: ["mixed", "rail", "filled", "outline"] },
+  },
   parameters: {
     docs: {
       description: {

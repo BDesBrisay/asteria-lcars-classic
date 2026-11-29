@@ -20,6 +20,8 @@ const meta = {
     "api:CardContent",
     "api:CardFooter",
   ],
+  args: { variant: "rail" },
+  argTypes: { variant: { control: "select", options: ["rail", "outline"] } },
   subcomponents: { CardHeader, CardTitle, CardDescription, CardContent, CardFooter },
   parameters: {
     docs: {
@@ -61,9 +63,9 @@ export function Example() {
 } satisfies Meta<typeof Card>;
 export default meta;
 
-export const Default: StoryObj = {
-  render: () => (
-    <Card>
+export const Default: StoryObj<typeof meta> = {
+  render: (args) => (
+    <Card {...args}>
       <CardHeader>
         <CardTitle>Project settings</CardTitle>
         <CardDescription>Workspace preferences</CardDescription>
@@ -77,3 +79,5 @@ export const Default: StoryObj = {
     </Card>
   ),
 };
+
+export const Outline: StoryObj<typeof meta> = { render: Default.render, args: { variant: "outline" } };

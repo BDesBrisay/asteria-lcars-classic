@@ -8,6 +8,8 @@
 @import "@fontsource/inter/latin-600.css";
 @import "@fontsource/inter/latin-700.css";
 
+@import "../asteria-fields.css";
+
 [data-lcars-classic] {
   --lc-bg: #09060b;
   --lc-surface: #110b14;
@@ -399,14 +401,7 @@
 .lcars-classic-field label, .lcars-classic-disclosure summary {
   color: var(--lc-text); font: 600 1.05rem/1.2 var(--lc-display); letter-spacing: .045em; text-transform: uppercase;
 }
-.lcars-classic-field :is(input,select,textarea) {
-  min-width: 0; width: 100%; min-height: 44px; padding: .55rem .75rem; border-radius: 0 10px 10px 0;
-  border: 1px solid var(--lc-line); border-inline-start: 4px solid var(--lc-violet);
-  background-color: var(--lc-inset); color: var(--lc-text); font: 400 1rem/1.4 var(--lc-sans);
-}
-.lcars-classic-field textarea { resize: vertical; }
 .lcars-classic-field small { color: var(--lc-muted); font: 400 .875rem/1.4 var(--lc-sans); }
-.lcars-classic-field[data-invalid="true"] :is(input,select,textarea) { border-color: var(--lc-coral); }
 .lcars-classic-field[data-invalid="true"] small { color: var(--lc-coral); }
 .lcars-classic-field :is(input,select,textarea):disabled { opacity: .65; cursor: not-allowed; }
 .lcars-classic-disclosure { border-block: 1px solid var(--lc-line); }
@@ -414,16 +409,6 @@
 .lcars-classic-disclosure summary::marker { color: var(--lc-violet); }
 .lcars-classic-disclosure > div { padding: .25rem .25rem .875rem; }
 [data-lcars-classic] :is(textarea,summary,select):focus-visible { outline: 2px solid #fff0d6; outline-offset: 2px; }
-
-.lcars-classic-field select:not([multiple]):not([size]) {
-  appearance: none; padding-inline-end: 2.5rem;
-  background-image: linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
-  background-size: 6px 6px; background-repeat: no-repeat;
-  background-position: right 1.15rem center, right .8rem center;
-}
-@media (forced-colors: active) {
-  .lcars-classic-field select:not([multiple]):not([size]) { appearance: auto; }
-}
 
 /* Reserve room for the inner return so the stem ends at the menu key edge. */
 [data-appearance="bridge"] .lcars-classic-rail {
@@ -450,3 +435,27 @@
 
 .lcars-classic-rail-button { min-width: 0; }
 .lcars-classic-rail-button span { min-width: 0; overflow-wrap: anywhere; }
+
+[data-appearance="bridge"] .lcars-classic-disclosure { border: 0; }
+[data-appearance="bridge"] .lcars-classic-disclosure summary {
+  width: fit-content; min-width: min(100%, 9rem); padding: .7rem 1.25rem .7rem .8rem;
+  background: color-mix(in srgb,var(--lc-violet) 20%,var(--lc-bg)); border-inline-start: .55rem solid var(--lc-violet);
+  border-radius: 0 2rem 2rem 0;
+}
+[data-appearance="bridge"] .lcars-classic-disclosure[open] summary { background: var(--lc-violet); color: var(--lc-bg); }
+[data-appearance="bridge"] .lcars-classic-disclosure[open] summary::marker { color: currentColor; }
+[data-appearance="bridge"] .lcars-classic-disclosure > div { padding: .85rem 0 .35rem .8rem; border-inline-start: .2rem solid var(--lc-violet); }
+@media (hover: hover) {
+  [data-appearance="bridge"] :is(.lcars-classic-button,.lcars-classic-tabs .lcars-classic-tab,.lcars-classic-disclosure summary):not(:disabled):hover {
+    background: #ffe9bf; color: #100c12; border-color: #ffe9bf; box-shadow: inset .32rem 0 var(--lc-violet); filter: none;
+  }
+  [data-appearance="bridge"] .lcars-classic-switch:hover input:enabled + i { outline: 1px solid var(--lc-accent); outline-offset: 2px; }
+}
+[data-appearance="bridge"] :is(.lcars-classic-button,.lcars-classic-tabs .lcars-classic-tab,.lcars-classic-rail-button,.lcars-classic-system-tile,.lcars-classic-disclosure summary):not(:disabled):active {
+  background: var(--lc-cyan); color: #100c12; box-shadow: inset .5rem 0 #100c12;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-appearance="bridge"] :is(.lcars-classic-button,.lcars-classic-tab,.lcars-classic-disclosure summary) {
+    transition: box-shadow 105ms ease-out;
+  }
+}

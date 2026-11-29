@@ -6,7 +6,8 @@ const meta = {
   title: "Forms/LcarsInput",
   component: LcarsInput,
   parameters: { docs: { description: { component: "Label a single-line field. Pass hint for guidance or error for a validation message linked to the input. Native input attributes pass through." } } },
-  args: { label: "Callsign", defaultValue: "Asteria", hint: "Use the registered ship name." },
+  argTypes: { variant: { control: "select", options: ["rail", "filled", "outline"] } },
+  args: { variant: "rail", label: "Callsign", defaultValue: "Asteria", hint: "Use the registered ship name." },
 } satisfies Meta<typeof LcarsInput>;
 export default meta;
 type Story = StoryObj<typeof meta>;

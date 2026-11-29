@@ -13,7 +13,8 @@ const meta = {
       },
     },
   },
-  args: { defaultValue: "team" },
+  argTypes: { variant: { control: "select", options: ["rail", "filled", "outline"] } },
+  args: { variant: "rail", defaultValue: "team" },
 } satisfies Meta<typeof Select>;
 export default meta;
 
@@ -49,3 +50,7 @@ export function Example() {
   ),
 };
 export const Disabled: StoryObj<typeof meta> = { render: Default.render, args: { disabled: true } };
+
+export const Filled: StoryObj<typeof meta> = { render: Default.render, args: { variant: "filled" } };
+
+export const Outline: StoryObj<typeof meta> = { render: Default.render, args: { variant: "outline" } };
