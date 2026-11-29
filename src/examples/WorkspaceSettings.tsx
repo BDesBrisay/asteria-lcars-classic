@@ -4,8 +4,6 @@ import { useId, useState } from "react";
 import {
   Button,
   Card,
-  type CardProps,
-  type FieldVariant,
   CardHeader,
   CardTitle,
   CardDescription,
@@ -25,17 +23,11 @@ import {
   AlertDescription,
 } from "../components/ui";
 
-type WorkspaceSettingsProps = {
-  cardVariant?: CardProps["variant"];
-  fieldVariant?: FieldVariant | "mixed";
-};
-
-export default function WorkspaceSettings({ cardVariant = "rail", fieldVariant = "mixed" }: WorkspaceSettingsProps) {
-  const variant = fieldVariant === "mixed" ? undefined : fieldVariant;
+export default function WorkspaceSettings() {
   const id = useId();
   const [saved, setSaved] = useState("");
   return (
-    <Card variant={cardVariant}>
+    <Card>
       <CardHeader>
         <CardTitle>Workspace settings</CardTitle>
         <CardDescription>Profile and notification preferences</CardDescription>
@@ -58,7 +50,6 @@ export default function WorkspaceSettings({ cardVariant = "rail", fieldVariant =
               <Field>
                 <Label htmlFor={id + "-workspace"}>Workspace name</Label>
                 <Input
-                  variant={variant ?? "rail"}
                   id={id + "-workspace"}
                   name="workspace"
                   defaultValue="Observatory"
@@ -68,7 +59,6 @@ export default function WorkspaceSettings({ cardVariant = "rail", fieldVariant =
               <Field>
                 <Label htmlFor={id + "-description"}>Description</Label>
                 <Textarea
-                  variant={variant ?? "outline"}
                   id={id + "-description"}
                   name="description"
                   defaultValue="Shared research and planning."
@@ -77,7 +67,7 @@ export default function WorkspaceSettings({ cardVariant = "rail", fieldVariant =
               </Field>
               <Field>
                 <Label htmlFor={id + "-visibility"}>Visibility</Label>
-                <Select variant={variant ?? "filled"} id={id + "-visibility"} name="visibility" defaultValue="team">
+                <Select id={id + "-visibility"} name="visibility" defaultValue="team">
                   <option value="team">Team only</option>
                   <option value="public">Public</option>
                 </Select>

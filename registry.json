@@ -61,16 +61,6 @@
           "path": "src/components/lcars-classic/map.tsx",
           "type": "registry:file",
           "target": "@components/lcars-classic/map.tsx"
-        },
-        {
-          "path": "src/components/asteria-fields.css",
-          "type": "registry:file",
-          "target": "@components/asteria-fields.css"
-        },
-        {
-          "path": "src/components/field-variant.ts",
-          "type": "registry:file",
-          "target": "@components/field-variant.ts"
         }
       ],
       "registryDependencies": [
@@ -98,11 +88,6 @@
           "path": "src/components/lcars-classic/primitives.tsx",
           "type": "registry:file",
           "target": "@components/lcars-classic/primitives.tsx"
-        },
-        {
-          "path": "src/components/asteria-fields.css",
-          "type": "registry:file",
-          "target": "@components/asteria-fields.css"
         }
       ]
     },
@@ -134,11 +119,6 @@
           "path": "src/components/lcars-classic/controls.tsx",
           "type": "registry:file",
           "target": "@components/lcars-classic/controls.tsx"
-        },
-        {
-          "path": "src/components/asteria-fields.css",
-          "type": "registry:file",
-          "target": "@components/asteria-fields.css"
         }
       ]
     },
@@ -168,11 +148,6 @@
           "path": "src/components/lcars-classic/shell.tsx",
           "type": "registry:file",
           "target": "@components/lcars-classic/shell.tsx"
-        },
-        {
-          "path": "src/components/asteria-fields.css",
-          "type": "registry:file",
-          "target": "@components/asteria-fields.css"
         }
       ]
     },
@@ -196,16 +171,6 @@
           "path": "src/components/lcars-classic/forms.tsx",
           "type": "registry:file",
           "target": "@components/lcars-classic/forms.tsx"
-        },
-        {
-          "path": "src/components/asteria-fields.css",
-          "type": "registry:file",
-          "target": "@components/asteria-fields.css"
-        },
-        {
-          "path": "src/components/field-variant.ts",
-          "type": "registry:file",
-          "target": "@components/field-variant.ts"
         }
       ]
     },
@@ -252,11 +217,6 @@
           "path": "src/components/lcars-classic/imaging.tsx",
           "type": "registry:file",
           "target": "@components/lcars-classic/imaging.tsx"
-        },
-        {
-          "path": "src/components/asteria-fields.css",
-          "type": "registry:file",
-          "target": "@components/asteria-fields.css"
         }
       ]
     },
@@ -322,16 +282,6 @@
           "path": "src/components/output-panel.tsx",
           "type": "registry:file",
           "target": "@components/output-panel.tsx"
-        },
-        {
-          "path": "src/components/asteria-fields.css",
-          "type": "registry:file",
-          "target": "@components/asteria-fields.css"
-        },
-        {
-          "path": "src/components/field-variant.ts",
-          "type": "registry:file",
-          "target": "@components/field-variant.ts"
         }
       ]
     },
@@ -397,16 +347,6 @@
           "path": "src/components/station-form.tsx",
           "type": "registry:file",
           "target": "@components/station-form.tsx"
-        },
-        {
-          "path": "src/components/asteria-fields.css",
-          "type": "registry:file",
-          "target": "@components/asteria-fields.css"
-        },
-        {
-          "path": "src/components/field-variant.ts",
-          "type": "registry:file",
-          "target": "@components/field-variant.ts"
         }
       ]
     },
@@ -638,16 +578,6 @@
           "path": "src/components/output-panel.tsx",
           "type": "registry:file",
           "target": "@components/output-panel.tsx"
-        },
-        {
-          "path": "src/components/asteria-fields.css",
-          "type": "registry:file",
-          "target": "@components/asteria-fields.css"
-        },
-        {
-          "path": "src/components/field-variant.ts",
-          "type": "registry:file",
-          "target": "@components/field-variant.ts"
         }
       ],
       "registryDependencies": [
@@ -668,16 +598,6 @@
           "path": "src/components/ui/ui.css",
           "type": "registry:file",
           "target": "@components/asteria-ui/ui.css"
-        },
-        {
-          "path": "src/components/asteria-fields.css",
-          "type": "registry:file",
-          "target": "@components/asteria-fields.css"
-        },
-        {
-          "path": "src/components/field-variant.ts",
-          "type": "registry:file",
-          "target": "@components/field-variant.ts"
         }
       ],
       "dependencies": [

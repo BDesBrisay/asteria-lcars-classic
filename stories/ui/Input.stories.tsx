@@ -13,8 +13,7 @@ const meta = {
       },
     },
   },
-  argTypes: { variant: { control: "select", options: ["rail", "filled", "outline"] } },
-  args: { variant: "rail", placeholder: "Untitled project" },
+  args: { placeholder: "Untitled project" },
 } satisfies Meta<typeof Input>;
 export default meta;
 
@@ -45,12 +44,10 @@ export function Example() {
 };
 export const Filled: StoryObj<typeof meta> = {
   render: Default.render,
-  args: { variant: "filled", defaultValue: "Observatory" },
+  args: { defaultValue: "Observatory" },
 };
 export const Disabled: StoryObj<typeof meta> = { render: Default.render, args: { disabled: true } };
 export const Invalid: StoryObj<typeof meta> = {
   render: Default.render,
   args: { "aria-invalid": true, defaultValue: "?" },
 };
-
-export const Outline: StoryObj<typeof meta> = { render: Default.render, args: { variant: "outline" } };

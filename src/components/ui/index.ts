@@ -26,4 +26,3 @@ export * from "./accordion.js";
 export * from "./avatar.js";
 export * from "./toast.js";
 export * from "./toggle-group.js";
-export type { FieldVariant } from "../field-variant.js";

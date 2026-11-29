@@ -11,7 +11,7 @@ For general-purpose site controls, open the [component catalog](./?path=/docs/li
 ## Install
 
 ```sh
-npm install https://github.com/BDesBrisay/asteria-lcars-classic/releases/download/npm-v0.8.1/asteria-lcars-classic-0.8.1.tgz
+npm install asteria-lcars-classic@0.8.0
 ```
 
 Import the stylesheet once at the application entry. Wrap components in a surface so the palette, self-hosted fonts and focus treatments reach every control.
@@ -28,12 +28,6 @@ export function Shields() {
   </LcarsSurface>;
 }
 ```
-
-## Card headers and field variants
-
-A `CardTitle` inside a `CardHeader` sits on the colored upper rail of the default `Card`. Its lettering and elbow draw on the [TNG Main Engineering panel](https://images.propstore.com/909829.jpg). Choose `<Card variant="outline">` for a quieter frame.
-
-`Input`, `Textarea`, `Select`, and their `Lcars` counterparts accept the same `variant` prop. The default `rail` has a dark face, angled leading edge and rounded cap. Use `variant="filled"` for dark lettering on a colored face, or `variant="outline"` for a thin border around a dark editing area. [Compare all three live](./?path=/story/library-examples-field-variants--default).
 
 ## Install editable source
 

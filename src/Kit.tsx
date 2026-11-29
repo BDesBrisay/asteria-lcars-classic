@@ -28,7 +28,7 @@ const registryUrl = manifest.homepage + "r/lcars-classic.json";
 const installMethods = [
   { label: "shadcn", command: "npx shadcn@latest add " + registryUrl },
   { label: "Design system", command: "npx shadcn@latest init " + manifest.homepage + "r/asteria.json" },
-  { label: "npm", command: "npm install " + github + "/releases/download/npm-v" + manifest.version + "/" + archive },
+  { label: "npm", command: "npm install " + manifest.name + "@" + manifest.version },
   { label: "npm tarball", command: "npm install ./" + archive },
 ];
 const families = [

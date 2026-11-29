@@ -7,7 +7,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 Use the UI entry point in a React 18 or 19 project. Import the stylesheet once in your app or root layout. The controls work independently of the console layout.
 
 ```sh
-npm install https://github.com/BDesBrisay/asteria-lcars-classic/releases/download/npm-v0.8.1/asteria-lcars-classic-0.8.1.tgz
+npm install asteria-lcars-classic@0.8.0
 ```
 
 ```tsx
@@ -50,16 +50,6 @@ Use the shadcn CLI in an initialized project. The install adds the fonts and Rad
 ## Forms and composition
 
 Inputs, checkboxes, radio buttons, selects, switches, and sliders use native form events, names, and refs. Use a Label for each control. Pass `defaultValue` or `defaultChecked` for uncontrolled state, or use `value` or `checked` with `onChange`. Associate help and validation with `aria-describedby`. Use `asChild` on a Button for a link and on Radix triggers to reuse a Button.
-
-## Card headers and field variants
-
-A `CardTitle` inside a `CardHeader` sits on the colored upper rail of the default `Card`. Its lettering and elbow draw on the [TNG Main Engineering panel](https://images.propstore.com/909829.jpg). Choose `<Card variant="outline">` for a quieter frame.
-
-`Input`, `Textarea`, `Select`, and their `Lcars` counterparts accept the same `variant` prop. The default `rail` has a dark face, angled leading edge and rounded cap. Use `variant="filled"` for dark lettering on a colored face, or `variant="outline"` for a thin border around a dark editing area. [Compare all three live](./?path=/story/library-examples-field-variants--default).
-
-## Control feedback
-
-Fields use a raked leading edge and a rounded cap. Hover lights the rail in amber. Focus adds a cream outline, while an invalid field keeps its coral double rule. Command keys invert on hover and show a contrasting band on press. Menus and dialogs reveal briefly when opened. Reduced-motion preferences keep state changes immediate, and forced-colors mode uses system form controls.
 
 ## Theming and portals
 

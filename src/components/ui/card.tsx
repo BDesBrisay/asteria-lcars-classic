@@ -2,13 +2,11 @@ import { forwardRef } from "react";
 import type { ComponentPropsWithoutRef } from "react";
 import { classes } from "./classes.js";
 
-export type CardProps = ComponentPropsWithoutRef<"div"> & { variant?: "rail" | "outline" };
-
-export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
-  { className, variant = "rail", ...props },
+export const Card = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<"div">>(function Card(
+  { className, ...props },
   ref,
 ) {
-  return <div {...props} ref={ref} data-card-variant={variant} className={classes("au-card", className)} />;
+  return <div {...props} ref={ref} className={classes("au-card", className)} />;
 });
 
 export const CardHeader = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<"div">>(
