@@ -1,0 +1,12 @@
+{
+  "name": "asteria-console-qa",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node run.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "playwright": "1.62.1"
+  }
+}

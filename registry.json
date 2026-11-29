@@ -1,0 +1,582 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "asteria-lcars-classic",
+  "homepage": "https://bdesbrisay.github.io/asteria-lcars-classic/",
+  "items": [
+    {
+      "name": "lcars-classic",
+      "type": "registry:block",
+      "title": "Asteria LCARS Classic",
+      "description": "Classic LCARS React primitives, console rails and strips, system selectors, telemetry, keyboard controls and canvas instruments.",
+      "dependencies": [
+        "@fontsource/barlow-condensed@^5.2.8",
+        "@fontsource/ibm-plex-mono@^5.2.6",
+        "@fontsource/inter@^5.2.8",
+        "@radix-ui/react-dialog@^1.1.15",
+        "@radix-ui/react-tabs@^1.1.13",
+        "lucide-react@^0.577.0"
+      ],
+      "files": [
+        {
+          "path": "src/components/lcars-classic/index.ts",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/index.ts"
+        },
+        {
+          "path": "src/components/lcars-classic/primitives.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/primitives.tsx"
+        },
+        {
+          "path": "src/components/lcars-classic/controls.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/controls.tsx"
+        },
+        {
+          "path": "src/components/lcars-classic/shell.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/shell.tsx"
+        },
+        {
+          "path": "src/components/lcars-classic/forms.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/forms.tsx"
+        },
+        {
+          "path": "src/components/lcars-classic/instrument.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/instrument.tsx"
+        },
+        {
+          "path": "src/components/lcars-classic/lcars.css",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/lcars.css"
+        },
+        {
+          "path": "src/components/lcars-classic/imaging.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/imaging.tsx"
+        },
+        {
+          "path": "src/components/lcars-classic/map.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/map.tsx"
+        }
+      ]
+    },
+    {
+      "name": "lcars-primitives",
+      "type": "registry:ui",
+      "title": "Panels and telemetry",
+      "description": "Surface, panel, button, status, meter and tables.",
+      "dependencies": [
+        "@fontsource/barlow-condensed@^5.2.8",
+        "@fontsource/ibm-plex-mono@^5.2.6",
+        "@fontsource/inter@^5.2.8",
+        "lucide-react@^0.577.0"
+      ],
+      "files": [
+        {
+          "path": "src/components/lcars-classic/lcars.css",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/lcars.css"
+        },
+        {
+          "path": "src/components/lcars-classic/primitives.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/primitives.tsx"
+        }
+      ]
+    },
+    {
+      "name": "lcars-controls",
+      "type": "registry:ui",
+      "title": "Console controls",
+      "description": "Tabs, dialogs, switches and ranges.",
+      "dependencies": [
+        "@fontsource/barlow-condensed@^5.2.8",
+        "@fontsource/ibm-plex-mono@^5.2.6",
+        "@fontsource/inter@^5.2.8",
+        "lucide-react@^0.577.0",
+        "@radix-ui/react-dialog@^1.1.15",
+        "@radix-ui/react-tabs@^1.1.13"
+      ],
+      "files": [
+        {
+          "path": "src/components/lcars-classic/lcars.css",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/lcars.css"
+        },
+        {
+          "path": "src/components/lcars-classic/primitives.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/primitives.tsx"
+        },
+        {
+          "path": "src/components/lcars-classic/controls.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/controls.tsx"
+        }
+      ]
+    },
+    {
+      "name": "lcars-navigation",
+      "type": "registry:ui",
+      "title": "Station navigation",
+      "description": "Station rails, segmented strips, register headers and key banks.",
+      "dependencies": [
+        "@fontsource/barlow-condensed@^5.2.8",
+        "@fontsource/ibm-plex-mono@^5.2.6",
+        "@fontsource/inter@^5.2.8",
+        "lucide-react@^0.577.0"
+      ],
+      "files": [
+        {
+          "path": "src/components/lcars-classic/lcars.css",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/lcars.css"
+        },
+        {
+          "path": "src/components/lcars-classic/primitives.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/primitives.tsx"
+        },
+        {
+          "path": "src/components/lcars-classic/shell.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/shell.tsx"
+        }
+      ]
+    },
+    {
+      "name": "lcars-forms",
+      "type": "registry:ui",
+      "title": "Form controls",
+      "description": "Labelled inputs, selects, text areas and collapsible details.",
+      "dependencies": [
+        "@fontsource/barlow-condensed@^5.2.8",
+        "@fontsource/ibm-plex-mono@^5.2.6",
+        "@fontsource/inter@^5.2.8"
+      ],
+      "files": [
+        {
+          "path": "src/components/lcars-classic/lcars.css",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/lcars.css"
+        },
+        {
+          "path": "src/components/lcars-classic/forms.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/forms.tsx"
+        }
+      ]
+    },
+    {
+      "name": "lcars-instruments",
+      "type": "registry:ui",
+      "title": "Instrument displays",
+      "description": "Canvas, inspector, interactive maps and image displays.",
+      "dependencies": [
+        "@fontsource/barlow-condensed@^5.2.8",
+        "@fontsource/ibm-plex-mono@^5.2.6",
+        "@fontsource/inter@^5.2.8",
+        "lucide-react@^0.577.0",
+        "@radix-ui/react-dialog@^1.1.15",
+        "@radix-ui/react-tabs@^1.1.13"
+      ],
+      "files": [
+        {
+          "path": "src/components/lcars-classic/lcars.css",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/lcars.css"
+        },
+        {
+          "path": "src/components/lcars-classic/primitives.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/primitives.tsx"
+        },
+        {
+          "path": "src/components/lcars-classic/controls.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/controls.tsx"
+        },
+        {
+          "path": "src/components/lcars-classic/instrument.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/instrument.tsx"
+        },
+        {
+          "path": "src/components/lcars-classic/map.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/map.tsx"
+        },
+        {
+          "path": "src/components/lcars-classic/imaging.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/imaging.tsx"
+        }
+      ]
+    },
+    {
+      "name": "output-panel",
+      "type": "registry:block",
+      "title": "Output control panel",
+      "dependencies": [
+        "@fontsource/barlow-condensed@^5.2.8",
+        "@fontsource/ibm-plex-mono@^5.2.6",
+        "@fontsource/inter@^5.2.8",
+        "@radix-ui/react-dialog@^1.1.15",
+        "@radix-ui/react-tabs@^1.1.13",
+        "lucide-react@^0.577.0"
+      ],
+      "files": [
+        {
+          "path": "src/components/lcars-classic/index.ts",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/index.ts"
+        },
+        {
+          "path": "src/components/lcars-classic/primitives.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/primitives.tsx"
+        },
+        {
+          "path": "src/components/lcars-classic/controls.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/controls.tsx"
+        },
+        {
+          "path": "src/components/lcars-classic/shell.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/shell.tsx"
+        },
+        {
+          "path": "src/components/lcars-classic/forms.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/forms.tsx"
+        },
+        {
+          "path": "src/components/lcars-classic/instrument.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/instrument.tsx"
+        },
+        {
+          "path": "src/components/lcars-classic/lcars.css",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/lcars.css"
+        },
+        {
+          "path": "src/components/lcars-classic/imaging.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/imaging.tsx"
+        },
+        {
+          "path": "src/components/lcars-classic/map.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/map.tsx"
+        },
+        {
+          "path": "src/components/output-panel.tsx",
+          "type": "registry:file",
+          "target": "@components/output-panel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "station-form",
+      "type": "registry:block",
+      "title": "Station profile form",
+      "dependencies": [
+        "@fontsource/barlow-condensed@^5.2.8",
+        "@fontsource/ibm-plex-mono@^5.2.6",
+        "@fontsource/inter@^5.2.8",
+        "@radix-ui/react-dialog@^1.1.15",
+        "@radix-ui/react-tabs@^1.1.13",
+        "lucide-react@^0.577.0"
+      ],
+      "files": [
+        {
+          "path": "src/components/lcars-classic/index.ts",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/index.ts"
+        },
+        {
+          "path": "src/components/lcars-classic/primitives.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/primitives.tsx"
+        },
+        {
+          "path": "src/components/lcars-classic/controls.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/controls.tsx"
+        },
+        {
+          "path": "src/components/lcars-classic/shell.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/shell.tsx"
+        },
+        {
+          "path": "src/components/lcars-classic/forms.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/forms.tsx"
+        },
+        {
+          "path": "src/components/lcars-classic/instrument.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/instrument.tsx"
+        },
+        {
+          "path": "src/components/lcars-classic/lcars.css",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/lcars.css"
+        },
+        {
+          "path": "src/components/lcars-classic/imaging.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/imaging.tsx"
+        },
+        {
+          "path": "src/components/lcars-classic/map.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/map.tsx"
+        },
+        {
+          "path": "src/components/station-form.tsx",
+          "type": "registry:file",
+          "target": "@components/station-form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bridge-theme",
+      "type": "registry:theme",
+      "title": "Bridge theme for shadcn/ui",
+      "description": "Apply the original bridge palette to stock shadcn components across both color modes.",
+      "cssVars": {
+        "light": {
+          "background": "#000000",
+          "foreground": "#ffcc99",
+          "card": "#100d11",
+          "card-foreground": "#ffcc99",
+          "popover": "#181218",
+          "popover-foreground": "#ffcc99",
+          "primary": "#ffbb77",
+          "primary-foreground": "#120d11",
+          "secondary": "#c19bc6",
+          "secondary-foreground": "#120d11",
+          "muted": "#29212b",
+          "muted-foreground": "#d3adbd",
+          "accent": "#a8a7ea",
+          "accent-foreground": "#100d11",
+          "destructive": "#d98c80",
+          "destructive-foreground": "#100d11",
+          "border": "#705773",
+          "input": "#705773",
+          "ring": "#ffdfb2",
+          "radius": "0.5rem",
+          "chart-1": "#ffbb77",
+          "chart-2": "#c19bc6",
+          "chart-3": "#a8a7ea",
+          "chart-4": "#d98c80",
+          "chart-5": "#e6d694",
+          "sidebar": "#100d11",
+          "sidebar-foreground": "#ffcc99",
+          "sidebar-primary": "#ffbb77",
+          "sidebar-primary-foreground": "#120d11",
+          "sidebar-accent": "#29212b",
+          "sidebar-accent-foreground": "#ffcc99",
+          "sidebar-border": "#705773",
+          "sidebar-ring": "#ffdfb2"
+        },
+        "dark": {
+          "background": "#000000",
+          "foreground": "#ffcc99",
+          "card": "#100d11",
+          "card-foreground": "#ffcc99",
+          "popover": "#181218",
+          "popover-foreground": "#ffcc99",
+          "primary": "#ffbb77",
+          "primary-foreground": "#120d11",
+          "secondary": "#c19bc6",
+          "secondary-foreground": "#120d11",
+          "muted": "#29212b",
+          "muted-foreground": "#d3adbd",
+          "accent": "#a8a7ea",
+          "accent-foreground": "#100d11",
+          "destructive": "#d98c80",
+          "destructive-foreground": "#100d11",
+          "border": "#705773",
+          "input": "#705773",
+          "ring": "#ffdfb2",
+          "radius": "0.5rem",
+          "chart-1": "#ffbb77",
+          "chart-2": "#c19bc6",
+          "chart-3": "#a8a7ea",
+          "chart-4": "#d98c80",
+          "chart-5": "#e6d694",
+          "sidebar": "#100d11",
+          "sidebar-foreground": "#ffcc99",
+          "sidebar-primary": "#ffbb77",
+          "sidebar-primary-foreground": "#120d11",
+          "sidebar-accent": "#29212b",
+          "sidebar-accent-foreground": "#ffcc99",
+          "sidebar-border": "#705773",
+          "sidebar-ring": "#ffdfb2"
+        }
+      }
+    },
+    {
+      "name": "asteria",
+      "type": "registry:base",
+      "title": "Asteria design system",
+      "description": "Bridge palette, React console components and two working starter blocks for shadcn projects.",
+      "config": {
+        "style": "radix-nova",
+        "iconLibrary": "lucide",
+        "tailwind": {
+          "baseColor": "neutral"
+        },
+        "registries": {
+          "@asteria": "https://bdesbrisay.github.io/asteria-lcars-classic/r/{name}.json"
+        }
+      },
+      "dependencies": [
+        "@fontsource/barlow-condensed@^5.2.8",
+        "@fontsource/ibm-plex-mono@^5.2.6",
+        "@fontsource/inter@^5.2.8",
+        "@radix-ui/react-dialog@^1.1.15",
+        "@radix-ui/react-tabs@^1.1.13",
+        "lucide-react@^0.577.0"
+      ],
+      "cssVars": {
+        "light": {
+          "background": "#000000",
+          "foreground": "#ffcc99",
+          "card": "#100d11",
+          "card-foreground": "#ffcc99",
+          "popover": "#181218",
+          "popover-foreground": "#ffcc99",
+          "primary": "#ffbb77",
+          "primary-foreground": "#120d11",
+          "secondary": "#c19bc6",
+          "secondary-foreground": "#120d11",
+          "muted": "#29212b",
+          "muted-foreground": "#d3adbd",
+          "accent": "#a8a7ea",
+          "accent-foreground": "#100d11",
+          "destructive": "#d98c80",
+          "destructive-foreground": "#100d11",
+          "border": "#705773",
+          "input": "#705773",
+          "ring": "#ffdfb2",
+          "radius": "0.5rem",
+          "chart-1": "#ffbb77",
+          "chart-2": "#c19bc6",
+          "chart-3": "#a8a7ea",
+          "chart-4": "#d98c80",
+          "chart-5": "#e6d694",
+          "sidebar": "#100d11",
+          "sidebar-foreground": "#ffcc99",
+          "sidebar-primary": "#ffbb77",
+          "sidebar-primary-foreground": "#120d11",
+          "sidebar-accent": "#29212b",
+          "sidebar-accent-foreground": "#ffcc99",
+          "sidebar-border": "#705773",
+          "sidebar-ring": "#ffdfb2"
+        },
+        "dark": {
+          "background": "#000000",
+          "foreground": "#ffcc99",
+          "card": "#100d11",
+          "card-foreground": "#ffcc99",
+          "popover": "#181218",
+          "popover-foreground": "#ffcc99",
+          "primary": "#ffbb77",
+          "primary-foreground": "#120d11",
+          "secondary": "#c19bc6",
+          "secondary-foreground": "#120d11",
+          "muted": "#29212b",
+          "muted-foreground": "#d3adbd",
+          "accent": "#a8a7ea",
+          "accent-foreground": "#100d11",
+          "destructive": "#d98c80",
+          "destructive-foreground": "#100d11",
+          "border": "#705773",
+          "input": "#705773",
+          "ring": "#ffdfb2",
+          "radius": "0.5rem",
+          "chart-1": "#ffbb77",
+          "chart-2": "#c19bc6",
+          "chart-3": "#a8a7ea",
+          "chart-4": "#d98c80",
+          "chart-5": "#e6d694",
+          "sidebar": "#100d11",
+          "sidebar-foreground": "#ffcc99",
+          "sidebar-primary": "#ffbb77",
+          "sidebar-primary-foreground": "#120d11",
+          "sidebar-accent": "#29212b",
+          "sidebar-accent-foreground": "#ffcc99",
+          "sidebar-border": "#705773",
+          "sidebar-ring": "#ffdfb2"
+        }
+      },
+      "files": [
+        {
+          "path": "src/components/lcars-classic/index.ts",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/index.ts"
+        },
+        {
+          "path": "src/components/lcars-classic/primitives.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/primitives.tsx"
+        },
+        {
+          "path": "src/components/lcars-classic/controls.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/controls.tsx"
+        },
+        {
+          "path": "src/components/lcars-classic/shell.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/shell.tsx"
+        },
+        {
+          "path": "src/components/lcars-classic/forms.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/forms.tsx"
+        },
+        {
+          "path": "src/components/lcars-classic/instrument.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/instrument.tsx"
+        },
+        {
+          "path": "src/components/lcars-classic/lcars.css",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/lcars.css"
+        },
+        {
+          "path": "src/components/lcars-classic/imaging.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/imaging.tsx"
+        },
+        {
+          "path": "src/components/lcars-classic/map.tsx",
+          "type": "registry:file",
+          "target": "@components/lcars-classic/map.tsx"
+        },
+        {
+          "path": "src/components/station-form.tsx",
+          "type": "registry:file",
+          "target": "@components/station-form.tsx"
+        },
+        {
+          "path": "src/components/output-panel.tsx",
+          "type": "registry:file",
+          "target": "@components/output-panel.tsx"
+        }
+      ]
+    }
+  ]
+}

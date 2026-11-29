@@ -1,0 +1,80 @@
+{
+  "name": "asteria-lcars-classic",
+  "version": "0.7.0",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build && node scripts/pack-showcase.mjs && vite",
+    "build": "tsc -p tsconfig.lib.json && node scripts/package-assets.mjs && node scripts/build-registry.mjs",
+    "build:showcase": "npm run build && tsc --noEmit && node scripts/pack-showcase.mjs && vite build",
+    "typecheck": "tsc --noEmit",
+    "prepack": "npm run build",
+    "test": "npm run build:showcase && npm --prefix qa test"
+  },
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^5.2.8",
+    "@fontsource/ibm-plex-mono": "^5.2.6",
+    "@fontsource/inter": "^5.2.8",
+    "@radix-ui/react-dialog": "^1.1.15",
+    "@radix-ui/react-tabs": "^1.1.13",
+    "lucide-react": "^0.577.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.3",
+    "vite": "^6.4.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "description": "LCARS-inspired React components, console layouts and canvas instruments for starship interfaces.",
+  "license": "MIT",
+  "keywords": [
+    "react",
+    "typescript",
+    "lcars",
+    "shadcn",
+    "components"
+  ],
+  "files": [
+    "lib",
+    "public/r"
+  ],
+  "main": "./lib/package.js",
+  "types": "./lib/package.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/package.d.ts",
+      "import": "./lib/package.js"
+    },
+    "./styles.css": {
+      "types": "./lib/styles.d.ts",
+      "default": "./lib/styles.css"
+    },
+    "./instruments": {
+      "types": "./lib/instruments.d.ts",
+      "import": "./lib/instruments.js"
+    },
+    "./registry.json": "./public/r/lcars-classic.json",
+    "./asteria.webp": "./lib/asteria.webp",
+    "./r/*": "./public/r/*"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BDesBrisay/asteria-lcars-classic.git"
+  },
+  "homepage": "https://bdesbrisay.github.io/asteria-lcars-classic/",
+  "bugs": {
+    "url": "https://github.com/BDesBrisay/asteria-lcars-classic/issues"
+  }
+}

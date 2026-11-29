@@ -1,0 +1,8 @@
+node_modules/
+dist/
+public/r/
+
+lib/
+*.tgz
+public/downloads/
+qa/artifacts/
