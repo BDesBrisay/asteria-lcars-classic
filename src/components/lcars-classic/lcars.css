@@ -450,3 +450,26 @@
 
 .lcars-classic-rail-button { min-width: 0; }
 .lcars-classic-rail-button span { min-width: 0; overflow-wrap: anywhere; }
+
+[data-appearance="bridge"] .lcars-classic-disclosure { border: 0; }
+[data-appearance="bridge"] .lcars-classic-disclosure summary {
+  width: fit-content; min-width: min(100%, 9rem); padding: .7rem 1.25rem .7rem .8rem;
+  background: color-mix(in srgb,var(--lc-violet) 20%,var(--lc-bg)); border-inline-start: .55rem solid var(--lc-violet);
+  border-radius: 0 2rem 2rem 0;
+}
+[data-appearance="bridge"] .lcars-classic-disclosure[open] summary { background: var(--lc-violet); color: var(--lc-bg); }
+[data-appearance="bridge"] .lcars-classic-disclosure[open] summary::marker { color: currentColor; }
+[data-appearance="bridge"] .lcars-classic-disclosure > div { padding: .85rem 0 .35rem .8rem; border-inline-start: .2rem solid var(--lc-violet); }
+@media (hover: hover) {
+  [data-appearance="bridge"] :is(.lcars-classic-button,.lcars-classic-tabs .lcars-classic-tab,.lcars-classic-disclosure summary):not(:disabled):hover {
+    background: #ffe9bf; color: #100c12; border-color: #ffe9bf; box-shadow: inset .32rem 0 var(--lc-violet); filter: none;
+  }
+}
+[data-appearance="bridge"] :is(.lcars-classic-button,.lcars-classic-tabs .lcars-classic-tab,.lcars-classic-disclosure summary):not(:disabled):active {
+  background: var(--lc-cyan); color: #100c12; box-shadow: inset .5rem 0 #100c12;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-appearance="bridge"] :is(.lcars-classic-button,.lcars-classic-tab,.lcars-classic-disclosure summary) {
+    transition: box-shadow 105ms ease-out;
+  }
+}

@@ -7,7 +7,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 Use the UI entry point in a React 18 or 19 project. Import the stylesheet once in your app or root layout. The controls work independently of the console layout.
 
 ```sh
-npm install asteria-lcars-classic@0.8.0
+npm install https://github.com/BDesBrisay/asteria-lcars-classic/releases/download/npm-v0.8.2/asteria-lcars-classic-0.8.2.tgz
 ```
 
 ```tsx
@@ -50,6 +50,12 @@ Use the shadcn CLI in an initialized project. The install adds the fonts and Rad
 ## Forms and composition
 
 Inputs, checkboxes, radio buttons, selects, switches, and sliders use native form events, names, and refs. Use a Label for each control. Pass `defaultValue` or `defaultChecked` for uncontrolled state, or use `value` or `checked` with `onChange`. Associate help and validation with `aria-describedby`. Use `asChild` on a Button for a link and on Radix triggers to reuse a Button.
+
+## Grouping content
+
+Use a card heading and description for a section title and subtitle. Dialog titles and descriptions use the same two bands. A heading, spacing or a panel background usually supplies enough separation. Use a separator where adjacent groups of actions need a boundary.
+
+Start with [Table](./?path=/docs/library-data-table--docs) for custom cells. Use DataTable for ordered columns and keyed rows, or EventLog for time-stamped events. The catalog’s Table example menu switches between all three.
 
 ## Theming and portals
 

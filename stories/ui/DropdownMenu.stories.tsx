@@ -44,7 +44,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Use a menu for actions. Use Select for a form value. Menu items support typeahead, keyboard navigation, and disabled states.",
+          "The trigger caret points down when closed and up when open. Pass showCaret={false} to DropdownMenuTrigger for an icon-only trigger. Use a menu for actions. Use Select for a form value. Menu items support typeahead, keyboard navigation, and disabled states.",
       },
       source: {
         code: `import { useState } from "react";

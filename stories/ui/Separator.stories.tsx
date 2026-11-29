@@ -9,7 +9,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Visually separate sections. Set decorative to false when the divider has semantic meaning.",
+          "Use a separator between adjacent groups of actions. Give larger sections a heading or a panel background. Set decorative to false for a thematic break.",
       },
       source: {
         code: `import { Separator } from "asteria-lcars-classic/ui";
@@ -18,9 +18,9 @@ import "asteria-lcars-classic/ui.css";
 export function Example() {
   return (
     <div>
-      Personal settings
+      Copy
       <Separator decorative={true} />
-      Workspace settings
+      Delete
     </div>
   );
 }`,
@@ -34,9 +34,9 @@ export default meta;
 export const Default: StoryObj<typeof meta> = {
   render: (args) => (
     <div>
-      Personal settings
+      Copy
       <Separator {...args} />
-      Workspace settings
+      Delete
     </div>
   ),
 };

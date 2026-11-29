@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { composeStories } from "@storybook/react-vite";
-import { Button, Input, Label } from "../../src/components/ui";
+import { Button, Field, Input, Label, Select } from "../../src/components/ui";
 import * as ButtonStories from "./Button.stories";
 import * as InputStories from "./Input.stories";
 import * as TextareaStories from "./Textarea.stories";
@@ -30,6 +30,21 @@ import * as AvatarStories from "./Avatar.stories";
 import * as ToastStories from "./Toast.stories";
 import * as ToggleGroupStories from "./ToggleGroup.stories";
 
+const tables = composeStories(TableStories);
+function TablePreview() {
+  const [view, setView] = useState("table");
+  return <div className="specimen-stack">
+    <Field>
+      <Label htmlFor="table-sample">Table example</Label>
+      <Select id="table-sample" value={view} onChange={event => setView(event.target.value)}>
+        <option value="table">Table · custom cells</option>
+        <option value="rows">DataTable · keyed rows</option>
+        <option value="events">EventLog · time and severity</option>
+      </Select>
+    </Field>
+    {view === "events" ? <tables.Events /> : view === "rows" ? <tables.KeyedRows /> : <tables.Default />}
+  </div>;
+}
 const entries = [
   {
     name: "Button",
@@ -89,7 +104,7 @@ const entries = [
     name: "Badge",
     group: "Feedback",
     path: "library-feedback-badge--docs",
-    Preview: composeStories(BadgeStories).Default,
+    Preview: composeStories(BadgeStories).Palette,
   },
   {
     name: "Label",
@@ -167,7 +182,8 @@ const entries = [
     name: "Table",
     group: "Data",
     path: "library-data-table--docs",
-    Preview: composeStories(TableStories).Default,
+    aliases: ["DataTable", "EventLog", "Event log"],
+    Preview: TablePreview,
   },
   {
     name: "Breadcrumb",
@@ -207,7 +223,7 @@ export function Catalog() {
   const filtered = entries.filter(
     (entry) =>
       (category === "All" || category === entry.group) &&
-      entry.name.toLowerCase().includes(query.trim().toLowerCase()),
+      [entry.name, ...(entry.aliases ?? [])].some(name => name.toLowerCase().includes(query.trim().toLowerCase())),
   );
   return (
     <div className="asteria-catalog">

@@ -15,19 +15,47 @@ export async function checkUI(page, origin, entries) {
   await page.getByRole("searchbox").fill("textarea");
   await page.getByRole("link", { name: /Textarea/ }).waitFor();
   assert.equal(await page.locator(".catalog-sample").count(), 1);
+  await page.getByRole("searchbox").fill("eventlog");
+  assert.equal(await page.locator(".catalog-sample").count(), 1);
+  const tableView = page.getByLabel("Table example");
+  for (const [value, column] of [["events", "Event"], ["rows", "Deck"], ["table", "Owner"]]) {
+    await tableView.selectOption(value);
+    await page.getByRole("columnheader", { name: column, exact: true }).waitFor();
+    assert.equal(await page.locator(".catalog-preview table.au-table").count(), 1);
+  }
   await page.getByRole("searchbox").fill("");
   await page.getByRole("button", { name: "Overlays", exact: true }).click();
   assert.equal(await page.locator(".catalog-sample").count(), 4);
   await page.getByRole("link", { name: /DropdownMenu/ }).waitFor();
 
+  for (const [story, role, name] of [["checkbox", "checkbox", "Email updates"], ["radiogroup", "radio", "Weekly digest"]]) {
+    await open("forms", story);
+    const choice = page.getByRole(role, { name });
+    assert.equal(await choice.evaluate(el => getComputedStyle(el).backgroundColor), "rgba(0, 0, 0, 0)");
+    await choice.focus();
+    await page.keyboard.press("Space");
+    assert.equal(await choice.isChecked(), true);
+    assert.notEqual(await choice.evaluate(el => getComputedStyle(el, "::before").content), "none");
+  }
+  await open("forms", "slider");
+  const slider = page.getByRole("slider");
+  const previous = Number(await slider.inputValue());
+  await slider.focus();
+  await page.keyboard.press("ArrowRight");
+  assert.ok(Number(await slider.inputValue()) > previous);
   await open("overlays", "dropdownmenu");
+  await page.emulateMedia({ reducedMotion: "reduce" });
   const trigger = page.getByRole("button", { name: "Actions", exact: true });
+  const caret = () => page.locator(".au-menu-trigger").evaluate(el => getComputedStyle(el, "::after").transform);
+  const closed = await caret();
+  assert.notEqual(closed, "none");
   await trigger.focus();
   await page.keyboard.press("Enter");
   await page.getByRole("menuitem", { name: "Duplicate" }).waitFor();
+  assert.notEqual(await caret(), closed);
   await page.keyboard.press("Enter");
   await page.getByRole("status").getByText("Duplicate created").waitFor();
-  assert.ok(await trigger.evaluate((el) => el === document.activeElement));
+  await page.locator(".au-menu-trigger:focus").waitFor();
   await trigger.click();
   await page.getByRole("menuitemcheckbox", { name: "Pinned" }).click();
   await trigger.click();
@@ -38,10 +66,14 @@ export async function checkUI(page, origin, entries) {
   const edit = page.getByRole("button", { name: "Edit project" });
   await edit.click();
   await page.getByRole("dialog", { name: "Edit project" }).waitFor();
+  const headerColors = heading => heading.evaluate(el =>
+    [el, el.nextElementSibling].map(part => getComputedStyle(part).backgroundColor));
+  const dialogRail = await headerColors(page.getByRole("heading", { name: "Edit project" }));
+  assert.ok(dialogRail.every(color => color !== "rgba(0, 0, 0, 0)"));
   await page.getByLabel("Project name").fill("Archive");
   await page.keyboard.press("Escape");
   await page.getByRole("dialog").waitFor({ state: "hidden" });
-  assert.ok(await edit.evaluate((el) => el === document.activeElement));
+  await edit.and(page.locator(":focus")).waitFor();
   await open("overlays", "popover");
   await page.getByRole("button", { name: "Filters" }).click();
   await page.getByLabel("Include archived").uncheck();
@@ -61,6 +93,9 @@ export async function checkUI(page, origin, entries) {
   await page.getByRole("button", { name: "Dismiss" }).waitFor({ state: "hidden" });
 
   await page.goto(iframe("library-examples-workspace-settings--default"));
+  const cardRail = await headerColors(page.getByRole("heading", { name: "Workspace settings" }));
+  assert.ok(cardRail.every(color => color !== "rgba(0, 0, 0, 0)"));
+  assert.notEqual(cardRail[0], cardRail[1]);
   await page.getByLabel("Workspace name").fill("Atlas");
   await page.getByRole("button", { name: "Save profile" }).click();
   await page.getByRole("status").getByText("Atlas profile saved").waitFor();

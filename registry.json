@@ -61,6 +61,11 @@
           "path": "src/components/lcars-classic/map.tsx",
           "type": "registry:file",
           "target": "@components/lcars-classic/map.tsx"
+        },
+        {
+          "path": "src/components/asteria-table.tsx",
+          "type": "registry:component",
+          "target": "@components/asteria-table.tsx"
         }
       ],
       "registryDependencies": [
@@ -88,6 +93,11 @@
           "path": "src/components/lcars-classic/primitives.tsx",
           "type": "registry:file",
           "target": "@components/lcars-classic/primitives.tsx"
+        },
+        {
+          "path": "src/components/asteria-table.tsx",
+          "type": "registry:component",
+          "target": "@components/asteria-table.tsx"
         }
       ]
     },
@@ -119,6 +129,11 @@
           "path": "src/components/lcars-classic/controls.tsx",
           "type": "registry:file",
           "target": "@components/lcars-classic/controls.tsx"
+        },
+        {
+          "path": "src/components/asteria-table.tsx",
+          "type": "registry:component",
+          "target": "@components/asteria-table.tsx"
         }
       ]
     },
@@ -148,6 +163,11 @@
           "path": "src/components/lcars-classic/shell.tsx",
           "type": "registry:file",
           "target": "@components/lcars-classic/shell.tsx"
+        },
+        {
+          "path": "src/components/asteria-table.tsx",
+          "type": "registry:component",
+          "target": "@components/asteria-table.tsx"
         }
       ]
     },
@@ -217,6 +237,11 @@
           "path": "src/components/lcars-classic/imaging.tsx",
           "type": "registry:file",
           "target": "@components/lcars-classic/imaging.tsx"
+        },
+        {
+          "path": "src/components/asteria-table.tsx",
+          "type": "registry:component",
+          "target": "@components/asteria-table.tsx"
         }
       ]
     },
@@ -282,6 +307,11 @@
           "path": "src/components/output-panel.tsx",
           "type": "registry:file",
           "target": "@components/output-panel.tsx"
+        },
+        {
+          "path": "src/components/asteria-table.tsx",
+          "type": "registry:component",
+          "target": "@components/asteria-table.tsx"
         }
       ]
     },
@@ -347,6 +377,11 @@
           "path": "src/components/station-form.tsx",
           "type": "registry:file",
           "target": "@components/station-form.tsx"
+        },
+        {
+          "path": "src/components/asteria-table.tsx",
+          "type": "registry:component",
+          "target": "@components/asteria-table.tsx"
         }
       ]
     },
@@ -578,6 +613,11 @@
           "path": "src/components/output-panel.tsx",
           "type": "registry:file",
           "target": "@components/output-panel.tsx"
+        },
+        {
+          "path": "src/components/asteria-table.tsx",
+          "type": "registry:component",
+          "target": "@components/asteria-table.tsx"
         }
       ],
       "registryDependencies": [
@@ -1020,6 +1060,11 @@
           "path": "src/components/ui/table.tsx",
           "type": "registry:file",
           "target": "@components/asteria-ui/table.tsx"
+        },
+        {
+          "path": "src/components/asteria-table.tsx",
+          "type": "registry:component",
+          "target": "@components/asteria-table.tsx"
         }
       ],
       "registryDependencies": [

@@ -6,7 +6,12 @@ import * as Primitive from "@radix-ui/react-dropdown-menu";
 import { classes } from "./classes.js";
 
 export const DropdownMenu = Primitive.Root;
-export const DropdownMenuTrigger = Primitive.Trigger;
+export const DropdownMenuTrigger = forwardRef<
+  ComponentRef<typeof Primitive.Trigger>,
+  ComponentPropsWithoutRef<typeof Primitive.Trigger> & { showCaret?: boolean }
+>(function DropdownMenuTrigger({ className, showCaret = true, ...props }, ref) {
+  return <Primitive.Trigger {...props} ref={ref} className={classes(showCaret && "au-menu-trigger", className)} />;
+});
 export const DropdownMenuGroup = Primitive.Group;
 export const DropdownMenuRadioGroup = Primitive.RadioGroup;
 

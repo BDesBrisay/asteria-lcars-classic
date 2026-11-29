@@ -1,4 +1,5 @@
 import type { ComponentProps, ReactNode } from "react";
+import { Table } from "../asteria-table.js";
 import { Activity, CircleAlert, CircleCheck, Radio } from "lucide-react";
 
 export type Tone = "amber" | "violet" | "cyan" | "green" | "coral";
@@ -80,32 +81,33 @@ const eventStyles = {
   signal: { tone: "cyan", icon: Radio },
 } satisfies Record<ConsoleEvent["level"], { tone: Tone; icon: typeof Activity }>;
 
+const eventColumns = [
+  { key: "time", label: "Time" },
+  { key: "event", label: "Event" },
+  { key: "source", label: "Source" },
+];
+
 export function EventLog({ events }: { events: ConsoleEvent[] }) {
-  return events.length ? <div className="lcars-classic-log-wrap">
-    <table className="lcars-classic-log">
-      <thead><tr><th scope="col">Time</th><th scope="col">Event</th><th scope="col">Source</th></tr></thead>
-      <tbody>{events.map(event => {
-        const { tone, icon: Icon } = eventStyles[event.level];
-        return <tr key={event.id}>
-          <td>{event.time}</td>
-          <td><span className="lcars-classic-event" data-tone={tone}><Icon aria-hidden="true" />{event.title}</span></td>
-          <td>{event.source}</td>
-        </tr>;
-      })}</tbody>
-    </table>
-  </div> : <p className="lcars-classic-empty">No recorded events.</p>;
+  if (!events.length) return <p className="lcars-classic-empty">No recorded events.</p>;
+  const rows = events.map(event => {
+    const { tone, icon: Icon } = eventStyles[event.level];
+    return { id: event.id, cells: {
+      time: event.time,
+      event: <span className="lcars-classic-event" data-tone={tone}><Icon aria-hidden="true" />{event.title}</span>,
+      source: event.source,
+    } };
+  });
+  return <DataTable columns={eventColumns} rows={rows} />;
 }
 
 export function DataTable({ columns, rows }: {
   columns: { key: string; label: string }[];
   rows: { id: string; cells: Record<string, ReactNode> }[];
 }) {
-  return rows.length ? <div className="lcars-classic-log-wrap">
-    <table className="lcars-classic-log lcars-classic-data-table">
+  return rows.length ? <Table containerClassName="lcars-classic-log-wrap" className="lcars-classic-log lcars-classic-data-table">
       <thead><tr>{columns.map(column => <th scope="col" key={column.key}>{column.label}</th>)}</tr></thead>
       <tbody>{rows.map(row => <tr key={row.id}>{columns.map(column => (
         <td key={column.key}>{row.cells[column.key]}</td>
       ))}</tr>)}</tbody>
-    </table>
-  </div> : <p className="lcars-classic-empty">No records in this view.</p>;
+  </Table> : <p className="lcars-classic-empty">No records in this view.</p>;
 }

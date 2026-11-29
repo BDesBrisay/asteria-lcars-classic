@@ -39,13 +39,4 @@ export const TableCaption = forwardRef<
   return <caption {...props} ref={ref} className={classes("au-table-caption", className)} />;
 });
 
-export const Table = forwardRef<HTMLTableElement, ComponentPropsWithoutRef<"table">>(function Table(
-  { className, ...props },
-  ref,
-) {
-  return (
-    <div className="au-table-scroll">
-      <table {...props} ref={ref} className={classes("au-table", className)} />
-    </div>
-  );
-});
+export { Table } from "../asteria-table.js";

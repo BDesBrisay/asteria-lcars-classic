@@ -8,13 +8,13 @@ Build React sites with LCARS-themed buttons, form fields, cards, tabs, overlays 
 
 ## Install
 
-For editable React source, use the [shadcn registry](#copy-source-with-shadcn). For compiled components and TypeScript declarations, install the package by name. It supports React and React DOM 18.2+ or 19.
+For editable React source, use the [shadcn registry](#copy-source-with-shadcn). For compiled components and TypeScript declarations, install the versioned release archive. It supports React and React DOM 18.2+ or 19.
 
 ```sh
-npm install asteria-lcars-classic@0.8.0
+npm install https://github.com/BDesBrisay/asteria-lcars-classic/releases/download/npm-v0.8.2/asteria-lcars-classic-0.8.2.tgz
 ```
 
-The [versioned release archive](https://github.com/BDesBrisay/asteria-lcars-classic/releases/tag/npm-v0.8.0) also contains the installable tarball.
+The [versioned release archive](https://github.com/BDesBrisay/asteria-lcars-classic/releases/tag/npm-v0.8.2) also contains the installable tarball.
 
 Import the stylesheet once in your application entry or root layout. It brings in the color tokens, component styles and self-hosted fonts through Fontsource. The components work with plain CSS and do not require Tailwind or a shadcn setup.
 
