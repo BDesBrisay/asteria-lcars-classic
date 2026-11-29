@@ -30,6 +30,8 @@ export async function exerciseKit(page, mobile, output) {
   const live = page.locator(".kit-live");
   const bank = page.getByRole("group", { name: "Component family" });
   assert.equal(await bank.getByRole("button", { pressed: true }).count(), 1);
+  await live.getByLabel("Workspace name").waitFor();
+  await bank.getByRole("button", { name: /Control panel/ }).click();
   await exerciseOutput(page, live);
   const toggle = page.getByRole("switch", { name: "Narrow preview" });
   await toggle.focus();
@@ -47,6 +49,7 @@ export async function exerciseKit(page, mobile, output) {
     await mobile.setViewportSize({ width, height: 844 });
     await mobile.goto("https://asteria.test/?station=kit");
     await mobile.evaluate(() => document.fonts.ready);
+    await mobile.getByRole("button", { name: /Control panel/ }).click();
     const range = mobile.locator(".kit-live").getByRole("slider");
     assert.ok((await range.boundingBox()).height >= 44);
     assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth), width);

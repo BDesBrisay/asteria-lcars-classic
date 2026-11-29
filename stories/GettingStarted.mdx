@@ -1,0 +1,58 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Library/Getting started" />
+
+# Getting started
+
+Use the UI entry point in a React 18 or 19 project. Import the stylesheet once in your app or root layout. The controls work independently of the console layout.
+
+```sh
+npm install asteria-lcars-classic@0.8.0
+```
+
+```tsx
+import { Button, Card, CardContent, CardHeader, CardTitle, Field, Input, Label } from "asteria-lcars-classic/ui";
+import "asteria-lcars-classic/ui.css";
+
+export function SearchForm() {
+  return (
+    <Card>
+      <CardHeader><CardTitle>Search the catalog</CardTitle></CardHeader>
+      <CardContent>
+        <form action="/search">
+          <Field>
+            <Label htmlFor="query">Search terms</Label>
+            <Input id="query" name="q" type="search" required />
+          </Field>
+          <Button type="submit">Search</Button>
+        </form>
+      </CardContent>
+    </Card>
+  );
+}
+```
+
+## Copy source with shadcn
+
+Add an individual family by its registry URL, or replace `button.json` with `ui.json` for the entire general-purpose pack. The CLI copies the files into the configured components directory under `asteria-ui`.
+
+```sh
+npx shadcn@latest add https://bdesbrisay.github.io/asteria-lcars-classic/r/button.json
+```
+
+```tsx
+import { Button } from "@/components/asteria-ui/button";
+import "@/components/asteria-ui/ui.css";
+```
+
+Use the shadcn CLI in an initialized project. The install adds the fonts and Radix dependencies used by the selected family.
+
+## Forms and composition
+
+Inputs, checkboxes, radio buttons, selects, switches, and sliders use native form events, names, and refs. Use a Label for each control. Pass `defaultValue` or `defaultChecked` for uncontrolled state, or use `value` or `checked` with `onChange`. Associate help and validation with `aria-describedby`. Use `asChild` on a Button for a link and on Radix triggers to reuse a Button.
+
+## Theming and portals
+
+Set `--au-accent`, `--au-secondary`, `--au-surface`, `--au-border`, `--au-ink`, `--au-text`, and `--au-muted` on your app root to customize the palette. Controls also inherit accent colors from an LCARS surface. For a locally scoped theme, pass its DOM element as the content's `container` for dialogs, popovers, menus, and tooltips. The `--au-overlay-z` token controls overlay stacking.
+
+Place interactive components in a client component in React Server Components frameworks. The site-wide `styles.css` entry includes both the general-purpose UI styles and the bridge console styles.

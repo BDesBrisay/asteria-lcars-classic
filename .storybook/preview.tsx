@@ -2,6 +2,7 @@ import type { Preview } from "@storybook/react-vite";
 import { LcarsSurface } from "../src/components/lcars-classic";
 import { theme } from "./theme";
 import "../src/components/lcars-classic/lcars.css";
+import "../src/components/ui/ui.css";
 import "./preview.css";
 
 const preview: Preview = {
@@ -18,7 +19,7 @@ const preview: Preview = {
   parameters: {
     docs: { theme },
     backgrounds: { disable: true },
-    options: { storySort: { order: ["Guide", "Structure", "Navigation", "Controls", "Forms", "Telemetry", "Instruments", "Blocks"] } },
+    options: { storySort: { order: ["Library", ["Component catalog", "Getting started", "Actions", "Forms", "Layout", "Navigation", "Overlays", "Feedback", "Data", "Examples"], "Guide", "Structure", "Navigation", "Controls", "Forms", "Telemetry", "Instruments", "Blocks"] } },
   },
 };
 export default preview;

@@ -1,22 +1,63 @@
 # Asteria LCARS Classic
 
-Build a starship console with React. Compose curved station rails, segmented power meters, instrument panels and interactive schematics. This independent Star Trek fan project includes original USS Asteria displays.
+Build React sites with LCARS-themed buttons, form fields, cards, tabs, overlays and feedback. The console components add station rails, meters and interactive instruments. This independent Star Trek fan project includes original USS Asteria displays.
 
 [Open the live component kit](https://bdesbrisay.github.io/asteria-lcars-classic/?station=kit) · [Explore the bridge](https://bdesbrisay.github.io/asteria-lcars-classic/) · [Storybook and API docs](https://bdesbrisay.github.io/asteria-lcars-classic/storybook/)
 
-![Output panel, telemetry and editable source in the component kit](docs/component-kit.png)
+![Workspace settings and editable React source in the component kit](docs/component-kit.png)
 
 ## Install
 
 For editable React source, use the [shadcn registry](#copy-source-with-shadcn). For compiled components and TypeScript declarations, install the package by name. It supports React and React DOM 18.2+ or 19.
 
 ```sh
-npm install asteria-lcars-classic@0.7.0
+npm install asteria-lcars-classic@0.8.0
 ```
 
-The [versioned release archive](https://github.com/BDesBrisay/asteria-lcars-classic/releases/tag/npm-v0.7.0) also contains the installable tarball.
+The [versioned release archive](https://github.com/BDesBrisay/asteria-lcars-classic/releases/tag/npm-v0.8.0) also contains the installable tarball.
 
 Import the stylesheet once in your application entry or root layout. It brings in the color tokens, component styles and self-hosted fonts through Fontsource. The components work with plain CSS and do not require Tailwind or a shadcn setup.
+
+## Use the general-purpose UI
+
+The `/ui` entry point exports 28 component families. Import its CSS once. Each control works standalone in a React site, with forwarded refs, native form props where applicable, and scoped styles. The full package entry also exports the UI components.
+
+```tsx
+import { Button, Card, CardContent, CardHeader, CardTitle, Field, Input, Label } from "asteria-lcars-classic/ui";
+import "asteria-lcars-classic/ui.css";
+
+export function SiteSearch() {
+  return <Card>
+    <CardHeader><CardTitle>Search projects</CardTitle></CardHeader>
+    <CardContent>
+      <form action="/search">
+        <Field><Label htmlFor="query">Project name</Label><Input id="query" name="q" required /></Field>
+        <Button type="submit">Search</Button>
+      </form>
+    </CardContent>
+  </Card>;
+}
+```
+
+| Family | Components |
+| --- | --- |
+| Actions | Button, ToggleGroup |
+| Forms | Input, Textarea, Label, Field, Select, Checkbox, RadioGroup, Switch, Slider |
+| Layout | Card, Accordion, Separator |
+| Navigation | Tabs, Breadcrumb, Pagination |
+| Overlays | DropdownMenu, Dialog, Popover, Tooltip |
+| Feedback | Badge, Alert, Progress, Skeleton, Toast |
+| Data | Avatar, Table |
+
+Browse the [component catalog](https://bdesbrisay.github.io/asteria-lcars-classic/storybook/?path=/docs/library-component-catalog--docs) for live states, compound parts, examples, and props. Change the palette with `--au-accent`, `--au-secondary`, `--au-surface`, and `--au-text`. Use a page-level scope for overlays or supply a locally themed DOM element to their `container` prop.
+
+To copy a single family into a shadcn project:
+
+```sh
+npx shadcn@latest add https://bdesbrisay.github.io/asteria-lcars-classic/r/button.json
+```
+
+Import `Button` from `@/components/asteria-ui/button` and the stylesheet from `@/components/asteria-ui/ui.css`. Adapt the alias to your project. Use `r/ui.json` for all 28 families.
 
 ## Explore the components
 

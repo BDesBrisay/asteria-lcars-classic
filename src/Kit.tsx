@@ -15,6 +15,9 @@ import telemetry from "./examples/Telemetry.tsx?raw";
 import controls from "./examples/Controls.tsx?raw";
 import diagram from "./examples/Instrument.tsx?raw";
 import manifest from "../package.json";
+import WorkspaceSettings from "./examples/WorkspaceSettings";
+import workspaceSource from "./examples/WorkspaceSettings.tsx?raw";
+import "./components/ui/ui.css";
 
 import StationForm from "./components/station-form";
 import formSource from "./components/station-form.tsx?raw";
@@ -29,6 +32,7 @@ const installMethods = [
   { label: "npm tarball", command: "npm install ./" + archive },
 ];
 const families = [
+  { label: "Site components", tone: "amber", source: workspaceSource, Component: WorkspaceSettings },
   { label: "Control panel", tone: "violet", source: outputSource, Component: OutputPanel },
   { label: "Deck map", tone: "amber", source: mapSource, Component: BridgeMap },
   { label: "Frame & strip", tone: "amber", source: frame, Component: StationFrame },
@@ -61,6 +65,7 @@ export function Kit() {
   const example = source
     .replace(/(?:\.\.\/components|\.)\/lcars-classic\/lcars\.css/g, manifest.name + "/styles.css")
     .replace(/(?:\.\.\/components|\.)\/lcars-classic/g, manifest.name)
+    .replaceAll("../components/ui", manifest.name + "/ui")
     .replaceAll("../instruments", manifest.name + "/instruments");
   return <div className="kit-page">
     <ControlBank label="Component family">

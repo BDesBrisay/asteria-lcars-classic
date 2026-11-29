@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { preview } from "vite";
+import { checkUI } from "./ui.mjs";
 import * as library from "../lib/package.js";
 
 export async function checkStorybook(browser) {
@@ -13,7 +14,7 @@ export async function checkStorybook(browser) {
     const index = await (await page.request.get(origin + "/storybook/index.json")).json();
     const entries = Object.values(index.entries);
     for (const name of Object.keys(library)) {
-      const group = entries.filter(entry => entry.title.endsWith("/" + name));
+      const group = entries.filter(entry => (entry.title.endsWith("/" + name) || entry.tags?.includes("api:" + name)));
       assert.ok(group.some(entry => entry.type === "docs"), name + " needs API documentation");
       assert.ok(group.some(entry => entry.type === "story"), name + " needs a specimen");
     }
@@ -48,19 +49,44 @@ export async function checkStorybook(browser) {
         const key = document.querySelector(".lcars-classic-rail-button").getBoundingClientRect();
         const left = parseFloat(getComputedStyle(el, "::after").left);
         const bottom = document.querySelector(".classic-bottom-elbow");
-        return { topEdge: elbow.left + left - key.right,
+        const header = document.querySelector(".lcars-classic-register-elbow");
+        const corner = getComputedStyle(header, "::after");
+        const curveStart = header.getBoundingClientRect().left + parseFloat(corner.left);
+        const curveEnd = curveStart + parseFloat(corner.width);
+        const ship = document.querySelector(".lcars-classic-register-data > strong").getBoundingClientRect();
+        const band = document.querySelector(".lcars-classic-register-line").getBoundingClientRect();
+        return { titleEdge: curveStart - key.right, titleStart: ship.left - curveEnd,
+          titleBandStart: band.left - curveEnd, titleBandHeight: band.height - parseFloat(corner.bottom),
+          topEdge: elbow.left + left - key.right,
           lowerEdge: bottom.getBoundingClientRect().left + parseFloat(getComputedStyle(bottom, "::after").left) - key.right,
           separator: key.top - elbow.bottom };
       });
       assert.ok(Math.abs(geometry.topEdge) < 1 && Math.abs(geometry.lowerEdge) < 1, JSON.stringify(geometry));
+      for (const edge of ["titleEdge", "titleStart", "titleBandStart", "titleBandHeight"]) {
+        assert.ok(Math.abs(geometry[edge]) < 1, width + "px " + edge + ": " + geometry[edge]);
+      }
       assert.equal(geometry.separator, 5);
+    }
+    for (const width of [320, 390, 510]) {
+      await page.setViewportSize({ width, height: 844 });
+      for (const station of ["systems", "engineering", "astrometrics", "kit"]) {
+        await page.goto(origin + "/?station=" + station);
+        await page.evaluate(() => document.fonts.ready);
+        const spaceBelowTitle = await page.locator("h1").evaluate(title => {
+          const heading = title.parentElement;
+          return heading.getBoundingClientRect().bottom - parseFloat(getComputedStyle(heading).paddingBottom)
+            - title.getBoundingClientRect().bottom;
+        });
+        assert.ok(Math.abs(spaceBelowTitle) < 1, station + " title cap wrapped at " + width + "px");
+      }
     }
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(origin + "/storybook/iframe.html?id=blocks-stationform--default&viewMode=story");
     await page.getByRole("button", { name: "Apply profile" }).click();
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
+    await checkUI(page, origin, entries);
     assert.deepEqual(errors, []);
-    console.log("Rendered " + entries.length + " Storybook entries and verified both menu joins at three desktop widths.");
+    console.log("Rendered " + entries.length + " Storybook entries and verified the desktop frame and mobile station titles.");
   } finally {
     await page.close();
     await new Promise(resolve => server.httpServer.close(resolve));

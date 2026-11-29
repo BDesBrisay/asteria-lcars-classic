@@ -118,11 +118,11 @@ export async function exercise(browser, build, output, version) {
   await page.getByRole("tab", { name: "npm tarball" }).click();
   await page.getByRole("button", { name: "Copy command" }).click();
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), `npm install ./asteria-lcars-classic-${version}.tgz`);
-  for (const family of ["Control panel", "Deck map", "Frame & strip", "Telemetry", "Controls", "Station form", "Instrument"]) {
+  for (const family of ["Site components", "Control panel", "Deck map", "Frame & strip", "Telemetry", "Controls", "Station form", "Instrument"]) {
     await page.getByRole("button", { name: new RegExp(family) }).click();
     await page.getByRole("button", { name: "Copy JSX" }).click();
     const copied = await page.evaluate(() => navigator.clipboard.readText());
-    assert.ok(copied.includes('from "asteria-lcars-classic"') && copied.includes("export default function"));
+    assert.ok(/from "asteria-lcars-classic(?:\/ui)?"/.test(copied) && copied.includes("export default function"));
     assert.ok(!copied.includes("../"));
   }
   await page.getByRole("img", { name: "Dorsal plan highlighting propulsion" }).waitFor();
@@ -163,5 +163,5 @@ export async function exercise(browser, build, output, version) {
   await exerciseForm(page, output);
   await checkAccessibility(page);
   assert.deepEqual(errors, []);
-  console.log("Passed station commands, cross-station state and history, seven live specimens and interactive deck, power and contact maps, clipboard contents, keyboard dialogs, instrument magnification and all four layouts at five viewport widths.");
+  console.log("Passed station commands, cross-station state and history, eight live specimens and interactive deck, power and contact maps, clipboard contents, keyboard dialogs, instrument magnification and all four layouts at five viewport widths.");
 }
