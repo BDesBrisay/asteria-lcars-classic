@@ -6,7 +6,7 @@ import { exerciseKit } from "./controls.mjs";
 import { exerciseMaps } from "./maps.mjs";
 import assert from "node:assert/strict";
 
-export async function exercise(browser, build, output, version) {
+export async function exercise(browser, build, output) {
   await mkdir(output, { recursive: true });
   const page = await browser.newPage({ viewport: { width: 1440, height: 934 }, deviceScaleFactor: 1.5 });
   const errors = [];
@@ -110,14 +110,17 @@ export async function exercise(browser, build, output, version) {
   await mobile.screenshot({ path: resolve(output, "mobile.png") });
   await page.goto("https://asteria.test/?station=kit");
   await page.context().grantPermissions(["clipboard-read", "clipboard-write"], { origin: "https://asteria.test" });
+  await page.getByRole("tab", { name: "npm", selected: true }).waitFor();
+  await page.getByRole("button", { name: "Copy command" }).click();
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), "npm install asteria-lcars-classic");
+  const packageLink = page.getByRole("link", { name: "View package on npm" });
+  assert.equal(await packageLink.getAttribute("href"), "https://www.npmjs.com/package/asteria-lcars-classic");
+  await page.getByRole("tab", { name: "shadcn" }).click();
   await page.getByRole("button", { name: "Copy command" }).click();
   assert.match(await page.evaluate(() => navigator.clipboard.readText()), /shadcn@latest add .*lcars-classic\.json$/);
-  await page.getByRole("tab", { name: "npm", exact: true }).click();
+  await page.getByRole("tab", { name: "Design system" }).click();
   await page.getByRole("button", { name: "Copy command" }).click();
-  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), `npm install https://github.com/BDesBrisay/asteria-lcars-classic/releases/download/npm-v${version}/asteria-lcars-classic-${version}.tgz`);
-  await page.getByRole("tab", { name: "npm tarball" }).click();
-  await page.getByRole("button", { name: "Copy command" }).click();
-  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), `npm install ./asteria-lcars-classic-${version}.tgz`);
+  assert.match(await page.evaluate(() => navigator.clipboard.readText()), /shadcn@latest init .*asteria\.json$/);
   for (const family of ["Site components", "Control panel", "Deck map", "Frame & strip", "Telemetry", "Controls", "Station form", "Instrument"]) {
     await page.getByRole("button", { name: new RegExp(family) }).click();
     await page.getByRole("button", { name: "Copy JSX" }).click();

@@ -1,6 +1,6 @@
 # Release Asteria
 
-Update the version in package.json and package-lock.json and the install examples in the README and Storybook guide. Run the checks with the development versions pinned in both lockfiles.
+Update the version in package.json and package-lock.json for each release. Keep the [npm install command](README.md#install) unpinned in the README, Storybook and showcase. Run the checks with the development versions pinned in both lockfiles.
 
 ```sh
 npm ci
@@ -17,4 +17,4 @@ npm publish "$archive" --access public --dry-run
 npm publish "$archive" --access public
 ```
 
-Attach the same tarball to the matching GitHub release. Compare its SHA-512 integrity to `npm view asteria-lcars-classic@VERSION dist.integrity`. GitHub Pages serves the demo and generated shadcn registry after the main-branch workflow passes.
+Attach the same tarball to the matching GitHub release. Verify that `npm install asteria-lcars-classic` in a fresh project resolves to the published version on [npm](https://www.npmjs.com/package/asteria-lcars-classic). Compare its SHA-512 integrity to `npm view asteria-lcars-classic@VERSION dist.integrity`. GitHub Pages serves the demo and generated shadcn registry after the main-branch workflow passes.

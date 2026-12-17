@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Copy, Download } from "lucide-react";
+import { Copy } from "lucide-react";
 import { ConsoleTabs, ConsoleTabList, ConsoleTab, ConsoleTabContent, ControlBank, LcarsButton, LcarsSwitch, Panel, SystemTile } from "./components/lcars-classic";
 import type { Tone } from "./components/lcars-classic";
 import OutputPanel from "./components/output-panel";
@@ -22,14 +22,12 @@ import "./components/ui/ui.css";
 import StationForm from "./components/station-form";
 import formSource from "./components/station-form.tsx?raw";
 
-const archive = manifest.name + "-" + manifest.version + ".tgz";
 const github = "https://github.com/BDesBrisay/asteria-lcars-classic";
 const registryUrl = manifest.homepage + "r/lcars-classic.json";
 const installMethods = [
+  { label: "npm", command: "npm install " + manifest.name },
   { label: "shadcn", command: "npx shadcn@latest add " + registryUrl },
   { label: "Design system", command: "npx shadcn@latest init " + manifest.homepage + "r/asteria.json" },
-  { label: "npm", command: "npm install " + github + "/releases/download/npm-v" + manifest.version + "/" + archive },
-  { label: "npm tarball", command: "npm install ./" + archive },
 ];
 const families = [
   { label: "Site components", tone: "amber", source: workspaceSource, Component: WorkspaceSettings },
@@ -79,16 +77,16 @@ export function Kit() {
         <pre className="kit-code" tabIndex={0} aria-label={label + " source code"}><code>{example}</code></pre>
       </Panel>
     </div>
-    <Panel title="Install the component pack" code={"v" + manifest.version} tone="amber">
-      <ConsoleTabs defaultValue="shadcn" className="kit-install-methods">
+    <Panel title="Install the component pack" tone="amber">
+      <ConsoleTabs defaultValue="npm" className="kit-install-methods">
         <ConsoleTabList aria-label="Installation method">
           {installMethods.map(({ label }) => <ConsoleTab key={label} value={label}>{label}</ConsoleTab>)}
         </ConsoleTabList>
         {installMethods.map(({ label, command }) => <ConsoleTabContent key={label} value={label}>
           <div className="install-command"><code>{command}</code><CopyButton value={command} label="Copy command" tone="violet" /></div>
-          {label !== "npm tarball"
-            ? <a className="registry-link" href={github + "#copy-source-with-shadcn"}>Browse registry items</a>
-            : <a className="registry-link" href={"./downloads/" + archive} download><Download size={16} /> Download v{manifest.version}</a>}
+          {label === "npm"
+            ? <a className="registry-link" href={"https://www.npmjs.com/package/" + manifest.name}>View package on npm</a>
+            : <a className="registry-link" href={github + "/blob/main/docs/README.md#copy-source-with-shadcn"}>Browse registry items</a>}
         </ConsoleTabContent>)}
       </ConsoleTabs>
     </Panel>
