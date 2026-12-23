@@ -149,7 +149,7 @@ body { margin: 0; }
 }
 
 html { background: #000; }
-.classic-console[data-appearance="bridge"] { --wing-gap: 18px; --lc-register-width: clamp(128px,11vw,163px); padding-top: 24px; }
+.classic-console[data-appearance="bridge"] { --wing-gap: clamp(18px, 1.8vw, 26px); --lc-register-width: clamp(128px,11vw,163px); padding-top: 24px; }
 .classic-console > .lcars-classic-register { --lc-register-return: var(--wing-gap); }
 [data-appearance="bridge"] .classic-frame { grid-template-columns: var(--lc-register-width) minmax(0,1fr); }
 [data-appearance="bridge"] .classic-heading { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding-block: 11px 15px; }

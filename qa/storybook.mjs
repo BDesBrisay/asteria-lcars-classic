@@ -11,6 +11,23 @@ export async function checkStorybook(browser) {
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   try {
+    await page.goto(origin + "/?station=systems");
+    const corners = await page.evaluate(() => {
+      const probe = document.createElement("span");
+      probe.className = "lcars-classic-corner";
+      probe.style.cssText = "width:120px;height:64px;--lc-corner-stem:29px";
+      document.body.append(probe);
+      const sizes = [8, 12].map(band => {
+        probe.style.setProperty("--lc-corner-band", band + "px");
+        probe.dataset.corner = "bottom-right";
+        const cs = getComputedStyle(probe);
+        const [x,y] = cs.borderTopLeftRadius.split(" ").map(parseFloat);
+        return [x - parseFloat(cs.borderLeftWidth), y - parseFloat(cs.borderTopWidth), cs.transform];
+      });
+      probe.remove();
+      return sizes;
+    });
+    assert.deepEqual(corners, [[14,14,"matrix(-1, 0, 0, -1, 0, 0)"],[21,21,"matrix(-1, 0, 0, -1, 0, 0)"]]);
     const index = await (await page.request.get(origin + "/storybook/index.json")).json();
     const entries = Object.values(index.entries);
     for (const name of Object.keys(library)) {

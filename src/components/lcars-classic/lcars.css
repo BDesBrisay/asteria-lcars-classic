@@ -126,7 +126,7 @@
 .lcars-classic-rail { display: flex; flex-direction: column; min-width: 0; }
 .lcars-classic-elbow { position: relative; flex: none; height: 70px; isolation: isolate; overflow: hidden; }
 .lcars-classic-elbow::before { content: ""; display: block; height: 100%; background: var(--lc-amber); border-radius: 58px 0 0 0; }
-.lcars-classic-elbow::after { content: ""; position: absolute; top: 19px; left: 51px; right: 0; bottom: 0; border-radius: 26px 0 0 0; background: var(--lc-bg); }
+.lcars-classic-elbow::after { content: ""; position: absolute; top: 19px; left: 51px; right: 0; bottom: 0; border-radius: 32px 0 0 0; background: var(--lc-bg); }
 .lcars-classic-rail-label { display: none; }
 .lcars-classic-rail-nav { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; }
 .lcars-classic-rail-button {
@@ -189,7 +189,7 @@
   background: #000;
 }
 .lcars-classic-register {
-  --lc-register-return: 18px;
+  --lc-register-return: calc(var(--lc-register-band) * 1.5);
   --lc-register-band: 16px;
   --lc-register-color: var(--lc-violet);
   container: lcars-register / inline-size;
@@ -246,7 +246,7 @@
 [data-appearance="bridge"] .lcars-classic-log td svg { display: none; }
 [data-appearance="bridge"] .lcars-classic-badge i { box-shadow: none; border-radius: 10px; width: 12px; height: 6px; }
 @media(max-width:720px) {
- .lcars-classic-register { --lc-register-band: 9px; --lc-register-return: 10px; }
+ .lcars-classic-register { --lc-register-band: 9px; }
  .lcars-classic-register-elbow { font-size: 24px; min-height: 61px; padding: 6px 7px 14px; border-bottom-left-radius: 35px; }
  .lcars-classic-register-data { padding: 0 1px 6px 0; gap: 5px; flex-wrap: wrap; }
  .lcars-classic-register-data > strong { font-size: 26px; }
@@ -427,7 +427,7 @@
 
 /* Reserve room for the inner return so the stem ends at the menu key edge. */
 [data-appearance="bridge"] .lcars-classic-rail {
-  --lc-rail-return: 18px;
+  --lc-rail-return: 24px;
   padding-inline-end: var(--lc-rail-return);
 }
 [data-appearance="bridge"] .lcars-classic-elbow {
@@ -473,3 +473,23 @@
     transition: box-shadow 105ms ease-out;
   }
 }
+
+
+/* A transparent elbow. The two outer axes include their respective stroke,
+   leaving the same circular inner radius on both sides of an unequal band. */
+.lcars-classic-corner {
+  --_stem: var(--lc-corner-stem, 2rem);
+  --_band: var(--lc-corner-band, .625rem);
+  --_bend: var(--lc-corner-radius, calc(var(--_band) * 1.75));
+  display: block;
+  box-sizing: border-box;
+  pointer-events: none;
+  min-width: calc(var(--_stem) + var(--_bend));
+  min-height: calc(var(--_band) + var(--_bend));
+  border: solid var(--lc-accent, currentColor);
+  border-width: var(--_band) 0 0 var(--_stem);
+  border-top-left-radius: calc(var(--_stem) + var(--_bend)) calc(var(--_band) + var(--_bend));
+}
+.lcars-classic-corner[data-corner="top-right"] { transform: scaleX(-1); }
+.lcars-classic-corner[data-corner="bottom-left"] { transform: scaleY(-1); }
+.lcars-classic-corner[data-corner="bottom-right"] { transform: scale(-1); }
